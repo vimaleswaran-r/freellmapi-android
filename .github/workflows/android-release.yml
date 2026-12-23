@@ -83,7 +83,7 @@ jobs:
           ls -lh release-apks/
 
       - name: Upload APK build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: freellmapi-android-apks
           path: release-apks/*.apk
