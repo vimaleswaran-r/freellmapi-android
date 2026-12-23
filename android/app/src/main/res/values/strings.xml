@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">FreeLLMAPI</string>
+    <string name="tile_label">FreeLLMAPI</string>
+</resources>

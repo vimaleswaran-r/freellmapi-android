@@ -1,0 +1,96 @@
+name: Android Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Optional release tag when run manually'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Setup Go 1.24 (for cloudflared Android DNS build)
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install workspace dependencies
+        run: npm ci
+
+      - name: Run lint and workspace checks
+        run: |
+          npm run lint
+          npm run test:hooks
+          npm test -w client
+
+      - name: Prepare native binaries & bundle gateway
+        run: |
+          node android/scripts/prepare-binaries.mjs
+          node android/scripts/bundle-server.mjs
+
+      - name: Decode optional Android release keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/release-keystore.jks
+            echo "ANDROID_KEYSTORE_PATH=$(pwd)/android/release-keystore.jks" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build Full & FOSS release APKs and run Kotlin unit tests
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew :app:testFullDebugUnitTest :app:testFossDebugUnitTest --no-daemon
+          ./gradlew :app:assembleFullRelease --no-daemon
+          ./gradlew :app:assembleFossRelease --no-daemon
+
+      - name: Collect release APKs
+        run: |
+          mkdir -p release-apks
+          cp android/app/build/outputs/apk/full/release/*.apk release-apks/
+          cp android/app/build/outputs/apk/foss/release/*.apk release-apks/
+          ls -lh release-apks/
+
+      - name: Upload APK build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: freellmapi-android-apks
+          path: release-apks/*.apk
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-apks/*.apk
+          generate_release_notes: true

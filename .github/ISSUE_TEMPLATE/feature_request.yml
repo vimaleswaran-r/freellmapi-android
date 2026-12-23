@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest an Android-specific improvement or provider enhancement
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What problem does this solve on Android?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposed Behavior
+      description: Any UI, tile, tunnel, or provider preset workflow details.
+    validations:
+      required: false

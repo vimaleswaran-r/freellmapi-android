@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report a bug in FreeLLMAPI Android
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: dropdown
+    id: flavor
+    attributes:
+      label: APK Flavor
+      options:
+        - full (with Cloudflare Tunnel)
+        - foss (local / LAN only)
+        - Built from source
+    validations:
+      required: true
+  - type: dropdown
+    id: abi
+    attributes:
+      label: Device Architecture
+      options:
+        - arm64-v8a
+        - x86_64
+        - universal
+    validations:
+      required: true
+  - type: input
+    id: android_version
+    attributes:
+      label: Android Version & Device Model
+      placeholder: e.g. Android 16, Pixel 8 / Nothing / OnePlus
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open FreeLLMAPI
+        2. Tap ...
+        3. Observe ...
+    validations:
+      required: true

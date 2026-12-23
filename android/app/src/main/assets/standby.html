@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FreeLLMAPI Standby</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --fg: #111827;
+      --muted: #6b7280;
+      --accent: #10b981;
+      --accent-fg: #ffffff;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b0d12;
+      --card: #131722;
+      --border: #232a3a;
+      --fg: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-fg: #052e16;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 24px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    button {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: var(--accent-fg);
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.65; cursor: wait; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge"><span class="dot"></span><span id="pill">Gateway Off</span></div>
+    <h1 id="title">FreeLLMAPI is sleeping</h1>
+    <p id="desc">Local server and Cloudflare tunnel are stopped to save battery and close public links.</p>
+    <button id="toggleBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v10" /><path d="M18.4 6.6a9 9 0 1 1-12.77.04" />
+      </svg>
+      <span id="btnText">Turn On FreeLLMAPI</span>
+    </button>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var theme = params.get('theme');
+      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      var btn = document.getElementById('toggleBtn');
+      var btnText = document.getElementById('btnText');
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        btnText.textContent = 'Starting gateway...';
+        if (window.__FREEAPI_ANDROID__ && typeof window.__FREEAPI_ANDROID__.setServerEnabled === 'function') {
+          window.__FREEAPI_ANDROID__.setServerEnabled(true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
