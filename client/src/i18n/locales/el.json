@@ -4,7 +4,7 @@
     "playground": "Παιδική χαρά",
     "keys": "Κλειδιά",
     "analytics": "Ανάλυση",
-    "premium": "Ασφάλιστρο",
+    "premium": "Premium",
     "upgrade": "Αναβάθμιση",
     "settings": "Ρυθμίσεις",
     "signOut": "Αποσύνδεση",
@@ -104,7 +104,8 @@
     "failures": "Αποτυχίες",
     "dismiss": "Απόρριψη",
     "undo": "Undo",
-    "status": "Κατάσταση"
+    "status": "Κατάσταση",
+    "add": "Προσθήκη"
   },
   "settings": {
     "title": "Ρυθμίσεις",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Οι εφαρμογές που φορτώνουν τη λίστα μοντέλων, όπως το Open WebUI, βλέπουν μόνο μοντέλα που μπορούν να δεχτούν αίτημα αυτή τη στιγμή. Ένα μοντέλο εμφανίζεται ξανά μόλις μπορεί. Μια εφαρμογή μπορεί ακόμη να ζητήσει την πλήρη λίστα.",
     "keepPartialAnswers": "Διατήρηση μερικών απαντήσεων",
     "keepPartialAnswersHelp": "Αν ένας πάροχος αποτύχει κατά τη ροή μιας απάντησης συνομιλίας, αυτή τελειώνει με το κείμενο μέχρι εκείνη τη στιγμή αντί για σφάλμα. Μόνο για /v1/chat/completions.",
-    "updateNowSlow": "Διαρκεί περισσότερο από το συνηθισμένο. Η σελίδα θα φορτώσει ξανά μόλις ολοκληρωθεί."
+    "updateNowSlow": "Διαρκεί περισσότερο από το συνηθισμένο. Η σελίδα θα φορτώσει ξανά μόλις ολοκληρωθεί.",
+    "providerModels": "Ξεχωριστή εμφάνιση των μοντέλων κάθε παρόχου",
+    "providerModelsHelp": "Οι εφαρμογές που φορτώνουν τη λίστα μοντέλων, όπως το Open WebUI, βλέπουν και ονόματα όπως groq:llama-3.3-70b. Επιλέξτε ένα για να χρησιμοποιείτε μόνο αυτόν τον πάροχο. Τα κανονικά ονόματα παραμένουν στη λίστα."
   },
   "models": {
     "title": "Μοντέλα",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Μέγιστα ταυτόχρονα αιτήματα ανά κλειδί",
+    "maxConcurrencyPerKeyHint": "Πόσα αιτήματα μπορεί να εκτελεί ένα κλειδί ταυτόχρονα. Αν το κλειδί είναι απασχολημένο, απαντά άλλο ελεύθερο μοντέλο. Αν δεν υπάρχει κανένα, το αίτημα περιμένει έως 30 δευτερόλεπτα.",
+    "maxConcurrencyPerKeyDefault": "Προεπιλογή",
+    "maxConcurrencyPerKeyUnlimited": "Απεριόριστο",
+    "maxConcurrencyPerKeyAdd": "Περιορισμός ενός παρόχου"
   },
   "penaltyInspector": {
     "title": "Πίεση δρομολογητή",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Επαναφορά όλων",
     "proxyInherited": "Σε χρήση από {source}. Αφήστε το πεδίο κενό για να το κρατήσετε.",
     "proxyFromEnvLocked": "Το {source} έχει οριστεί στον διακομιστή και υπερισχύει αυτού του πεδίου.",
+    "anthropicRefuse": "Απόρριψη ονομάτων Claude χωρίς μοντέλο",
+    "anthropicRefuseHint": "Όταν μια οικογένεια παραπάνω είναι στο Αυτόματο, επιστρέφεται σφάλμα αντί για απάντηση από άλλο μοντέλο.",
+    "allowedWebsitesTitle": "Επιτρεπόμενοι ιστότοποι",
+    "allowedWebsitesDesc": "Αυτοί οι ιστότοποι μπορούν να καλούν τον διακομιστή από πρόγραμμα περιήγησης. Χρειάζονται και πάλι το κλειδί API σας.",
+    "requestLimitTitle": "Όριο αιτημάτων",
+    "requestLimitDesc": "Αιτήματα ανά λεπτό από μία διεύθυνση IP. Το 0 σημαίνει χωρίς όριο.",
+    "dailyRequestCapLabel": "Ημερήσιο όριο αιτημάτων",
+    "dailyTokenCapLabel": "Ημερήσιο όριο tokens",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1160,7 +1176,7 @@
     "removeMember": "Αφαίρεση"
   },
   "premium": {
-    "title": "Ασφάλιστρο",
+    "title": "Premium",
     "description": "Ο ζωντανός κατάλογος μοντέλων, σε κάθε συσκευή.",
     "loading": "Φόρτωση...",
     "checkForUpdates": "Έλεγχος για ενημερώσεις",
@@ -1173,8 +1189,8 @@
     "snapshotDescription": "Δωρεάν επίπεδο: ο κατάλογος ανανεώνεται από ένα μηνιαίο στιγμιότυπο, ελέγχεται αυτόματα δύο φορές την ημέρα. Το Premium το αλλάζει στη ζωντανή ροή, η οποία ενημερώνεται κάθε 2-3 ημέρες.",
     "lastSyncProblem": "Τελευταίο πρόβλημα συγχρονισμού: {error}",
     "license": "Άδεια",
-    "planAnnual": "Premium Ετήσιο",
-    "planLifetime": "Premium Διάρκεια ζωής",
+    "planAnnual": "Premium, ετήσιο",
+    "planLifetime": "Premium, εφ' όρου ζωής",
     "expired": "Έληξε",
     "inactive": "Ανενεργός",
     "lifetimeNote": "Άδεια ζωής: δεν λήγει ποτέ.",
@@ -1191,11 +1207,13 @@
     "activating": "Ενεργοποίηση...",
     "keyHint": "Το κλειδί σας βρίσκεται στο email αγοράς και στη σελίδα μετά την ολοκλήρωση της αγοράς. Το χάσατε;",
     "recoverKey": "Ανακτήστε το στον ιστότοπο",
-    "upsellTitle": "Βγείτε ζωντανά με 19 $ το χρόνο",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ τον χρόνο",
     "upsellDescription": "Νέα δωρεάν μοντέλα τη στιγμή που υπάρχουν, αντί για 30 ημέρες αργότερα. Ένα κλειδί, κάθε συσκευή. Ακύρωση ανά πάσα στιγμή. Ο δρομολογητής παραμένει ελεύθερος για πάντα.",
     "goPremium": "Πηγαίνετε Premium",
     "bundled": "ομαδοποιημένο",
-    "planGeneric": "Ασφάλιστρο"
+    "planGeneric": "Premium",
+    "aheadLabel": "Νέα μοντέλα στη ζωντανή ροή που δεν υπάρχουν ακόμη στον δωρεάν κατάλογο",
+    "ownKeys": "Τα αιτήματα συνεχίζουν να χρησιμοποιούν τα δικά σας κλειδιά παρόχων και τα δωρεάν όριά τους."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Κάτι πήγε στραβά",
@@ -1334,7 +1353,9 @@
       "intro": "Συνδέστε εργαλεία προγραμματισμού σε μία πύλη δωρεάν μοντέλων με παραγόμενη διαμόρφωση που προστατεύει τα αντίγραφα ασφαλείας.",
       "all": "Πράκτορες",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "Η εφαρμογή ChatGPT για υπολογιστή χρησιμοποιεί τις ίδιες ρυθμίσεις, οπότε περνά και αυτή στο FreeLLMAPI. Μπορείτε να το αναιρέσετε εδώ οποτεδήποτε.",
+      "undone": "Οι προηγούμενες ρυθμίσεις σας επανήλθαν. Επανεκκινήστε το {name} και την εφαρμογή ChatGPT αν είναι ανοιχτά."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Κλειδιά σε λειτουργία: {healthy}/{total}"
   },
   "decision": {
     "tab": "Απόφαση",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Σε παύση έως {time}",
     "keyPaused": "Σε παύση (δωρεάν όρια)",
     "groupPaused": "{count} σε παύση"
+  },
+  "agentLink": {
+    "title": "Σύνδεση πράκτορα",
+    "body": "Το {client} σε αυτόν τον υπολογιστή θέλει να χρησιμοποιήσει τον δρομολογητή FreeLLMAPI σας.",
+    "code": "Ελέγξτε ότι ο πράκτοράς σας εμφανίζει τον ίδιο κωδικό:",
+    "access": "Με την έγκριση λαμβάνει το ενιαίο κλειδί API σας και ενεργοποιείται ο διακομιστής MCP. Δεν μπορεί να δει τα κλειδιά παρόχων σας.",
+    "approve": "Έγκριση",
+    "deny": "Απόρριψη",
+    "approved": "Συνδέθηκε. Επιστρέψτε στον πράκτορά σας για να συνεχίσετε.",
+    "denied": "Το αίτημα απορρίφθηκε. Δεν κοινοποιήθηκε τίποτα.",
+    "expired": "Αυτό το αίτημα έληξε ή έχει ήδη χρησιμοποιηθεί. Ζητήστε από τον πράκτορά σας να συνδεθεί ξανά."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

@@ -4,7 +4,7 @@
     "playground": "Ibi isereile",
     "keys": "Awọn bọtini",
     "analytics": "Atupale",
-    "premium": "Ere",
+    "premium": "Premium",
     "upgrade": "Igbesoke",
     "settings": "Eto",
     "signOut": "Wọlé jade",
@@ -104,7 +104,8 @@
     "failures": "Awọn ikuna",
     "dismiss": "Yọọ kuro",
     "undo": "Undo",
-    "status": "Ipo"
+    "status": "Ipo",
+    "add": "Fi kun"
   },
   "settings": {
     "title": "Eto",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Àwọn áàpù tí ń ṣí àkójọ àwòṣe, bíi Open WebUI, yóò rí àwọn àwòṣe tí ó lè gba ìbéèrè báyìí nìkan. Àwòṣe kan yóò tún farahàn ní kété tí ó bá lè ṣe é. Áàpù ṣì lè béèrè fún àkójọ kíkún.",
     "keepPartialAnswers": "Pa àwọn ìdáhùn àbọ̀ mọ́",
     "keepPartialAnswersHelp": "Tí olùpèsè bá kùnà nígbà tí ìdáhùn ìjíròrò ń ṣàn wọlé, ìdáhùn náà yóò parí pẹ̀lú ọ̀rọ̀ tó ti dé dípò àṣìṣe. Fún /v1/chat/completions nìkan.",
-    "updateNowSlow": "Ó ń gba àkókò ju bí ó ti máa ń ṣe lọ. Ojú-ìwé yóò tún gbé nígbà tí ó bá parí."
+    "updateNowSlow": "Ó ń gba àkókò ju bí ó ti máa ń ṣe lọ. Ojú-ìwé yóò tún gbé nígbà tí ó bá parí.",
+    "providerModels": "Ṣe àkójọ àwọn módẹ́lì olùpèsè kọ̀ọ̀kan lọ́tọ̀ọ̀tọ̀",
+    "providerModelsHelp": "Àwọn áàpù tó ń gbé àkójọ módẹ́lì wá, bíi Open WebUI, tún máa ń rí orúkọ bíi groq:llama-3.3-70b. Yan ọ̀kan láti lo olùpèsè yẹn nìkan. Àwọn orúkọ àtilẹ̀wá ṣì wà nínú àkójọ náà."
   },
   "models": {
     "title": "Awọn awoṣe",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Ìbéèrè tó pọ̀ jù lẹ́ẹ̀kan náà fún kọ́kọ́rọ́ kọ̀ọ̀kan",
+    "maxConcurrencyPerKeyHint": "Iye ìbéèrè tí kọ́kọ́rọ́ kan lè ṣiṣẹ́ lé lórí lẹ́ẹ̀kan náà. Bí ọwọ́ kọ́kọ́rọ́ bá dí, àwòṣe mìíràn tó wà lófìfo yóò dáhùn. Bí kò bá sí èyí tó ṣófo, ìbéèrè yóò dúró fún ìṣẹ́jú àáyá 30 ó pọ̀ jù.",
+    "maxConcurrencyPerKeyDefault": "Àìyípadà",
+    "maxConcurrencyPerKeyUnlimited": "Kò ní òpín",
+    "maxConcurrencyPerKeyAdd": "Fi ààlà sí olùpèsè kan"
   },
   "penaltyInspector": {
     "title": "Ipa olulana",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Tunto gbogbo",
     "proxyInherited": "Ó ń lò láti {source}. Fi àyè náà sílẹ̀ ní òfo láti pa á mọ́.",
     "proxyFromEnvLocked": "A ṣètò {source} lórí olupin, ó sì borí àyè yìí.",
+    "anthropicRefuse": "Kọ àwọn orúkọ Claude tí kò ní àwòṣe",
+    "anthropicRefuseHint": "Nígbà tí ẹbí kan lókè bá wà ní Aládàáṣe, dá àṣìṣe padà dípò ìdáhùn láti ọ̀dọ̀ àwòṣe mìíràn.",
+    "allowedWebsitesTitle": "Àwọn ojúlé wẹ́ẹ̀bù tí a gbà láàyè",
+    "allowedWebsitesDesc": "Àwọn ojúlé wẹ́ẹ̀bù yìí lè pe sáfà yìí láti aṣàwákiri. Wọ́n ṣì nílò kọ́kọ́rọ́ API rẹ.",
+    "requestLimitTitle": "Ààlà ìbéèrè",
+    "requestLimitDesc": "Iye ìbéèrè ní ìṣẹ́jú kan láti àdírẹ́sì IP kan. 0 túmọ̀ sí pé kò sí ààlà.",
+    "dailyRequestCapLabel": "Òpín ìbéèrè ojoojúmọ́",
+    "dailyTokenCapLabel": "Òpín token ojoojúmọ́",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1160,7 +1176,7 @@
     "removeMember": "Yọ kúrò"
   },
   "premium": {
-    "title": "Ere",
+    "title": "Premium",
     "description": "Awọn ifiwe awoṣe katalogi, lori gbogbo ẹrọ.",
     "loading": "Nkojọpọ…",
     "checkForUpdates": "Ṣayẹwo fun awọn imudojuiwọn",
@@ -1173,8 +1189,8 @@
     "snapshotDescription": "Ipele ọfẹ: katalogi naa ntu lati aworan oṣooṣu kan, ṣayẹwo laifọwọyi lẹmeji lojumọ. Ere yipada eyi si kikọ sii laaye, imudojuiwọn ni gbogbo ọjọ 2-3.",
     "lastSyncProblem": "Isoro imuṣiṣẹpọ kẹhin: {error}",
     "license": "Iwe-aṣẹ",
-    "planAnnual": "Ere Lododun",
-    "planLifetime": "Igbesi aye Ere",
+    "planAnnual": "Premium ọdọọdún",
+    "planLifetime": "Premium títí ayé",
     "expired": "Ti pari",
     "inactive": "Aiṣiṣẹ",
     "lifetimeNote": "Iwe-aṣẹ igbesi aye: ko pari.",
@@ -1191,11 +1207,13 @@
     "activating": "Muu ṣiṣẹ…",
     "keyHint": "Bọtini rẹ wa ninu imeeli rira rẹ ati lori oju-iwe isanwo-lẹhin. O padanu rẹ?",
     "recoverKey": "Bọsipọ o lori aaye ayelujara",
-    "upsellTitle": "Lọ laaye fun $19 fun ọdun kan",
+    "upsellTitle": "FreeLLMAPI Premium: $19 lọ́dún",
     "upsellDescription": "Awọn awoṣe ọfẹ tuntun ni akoko ti wọn wa, dipo awọn ọjọ 30 nigbamii. Bọtini kan, gbogbo ẹrọ. Fagilee nigbakugba; olulana duro free lailai.",
-    "goPremium": "Lọ Ere",
+    "goPremium": "Gba Premium",
     "bundled": "dipọ",
-    "planGeneric": "Ere"
+    "planGeneric": "Premium",
+    "aheadLabel": "Àwọn àwòṣe tuntun nínú kíkọ sórí ìlà tí kò tíì sí nínú àkójọ ọ̀fẹ́",
+    "ownKeys": "Àwọn ìbéèrè ṣì ń lo àwọn kọ́kọ́rọ́ olùpèsè tìrẹ àti ààlà ọ̀fẹ́ àwọn olùpèsè."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Nkankan ti ko tọ",
@@ -1334,7 +1353,9 @@
       "intro": "So awọn irinṣẹ kikọ koodu pọ mọ ẹnu-ọna awoṣe ọfẹ kan pẹlu iṣeto ti a ṣẹda, ti o ni aabo afẹyinti.",
       "all": "Awọn aṣoju",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "Ohun èlò ChatGPT orí kọ̀ǹpútà ń lo àwọn ètò kan náà, nítorí náà yóò yí sí FreeLLMAPI pẹ̀lú. O lè yí èyí padà níbí nígbàkígbà.",
+      "undone": "Àwọn ètò rẹ àtẹ̀yìnwá ti padà. Tún {name} àti ohun èlò ChatGPT orí kọ̀ǹpútà bẹ̀rẹ̀ bí wọ́n bá ṣí sílẹ̀."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Àwọn kọ́kọ́rọ́ tó ń ṣiṣẹ́: {healthy}/{total}"
   },
   "decision": {
     "tab": "Ìpinnu",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Dúró títí {time}",
     "keyPaused": "Dúró nitori opin ọfẹ",
     "groupPaused": "{count} dúró"
+  },
+  "agentLink": {
+    "title": "So aṣojú kan pọ̀",
+    "body": "{client} lórí kọ̀ǹpútà yìí fẹ́ lo router FreeLLMAPI rẹ.",
+    "code": "Ṣàyẹ̀wò pé aṣojú rẹ ń fi kóòdù kan náà hàn:",
+    "access": "Ìfọwọ́sí yóò fún un ní kọ́kọ́rọ́ API ìṣọ̀kan rẹ, yóò sì tan olùpèsè MCP. Kò lè rí àwọn kọ́kọ́rọ́ olùpèsè rẹ.",
+    "approve": "Fọwọ́ sí i",
+    "deny": "Kọ̀",
+    "approved": "Ó ti sopọ̀. Padà sí ọ̀dọ̀ aṣojú rẹ láti tẹ̀síwájú.",
+    "denied": "A kọ ìbéèrè náà. A kò pín ohunkóhun.",
+    "expired": "Ìbéèrè yìí ti parí tàbí a ti lò ó tẹ́lẹ̀. Sọ fún aṣojú rẹ pé kó tún sopọ̀."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

@@ -104,7 +104,8 @@
     "failures": "Невдачі",
     "dismiss": "Відхилити",
     "undo": "Скасувати",
-    "status": "Статус"
+    "status": "Статус",
+    "add": "Додати"
   },
   "settings": {
     "title": "Налаштування",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Застосунки, що завантажують список моделей, як-от Open WebUI, бачать лише моделі, які можуть прийняти запит просто зараз. Модель знову з'явиться, щойно зможе. Застосунок і далі може запросити повний список.",
     "keepPartialAnswers": "Зберігати неповні відповіді",
     "keepPartialAnswersHelp": "Якщо провайдер збоїть під час потокової відповіді чату, відповідь завершується вже отриманим текстом, а не помилкою. Лише для /v1/chat/completions.",
-    "updateNowSlow": "Це триває довше, ніж зазвичай. Сторінка перезавантажиться після завершення."
+    "updateNowSlow": "Це триває довше, ніж зазвичай. Сторінка перезавантажиться після завершення.",
+    "providerModels": "Показувати моделі кожного провайдера окремо",
+    "providerModelsHelp": "Застосунки, які завантажують список моделей, наприклад Open WebUI, бачать і назви на зразок groq:llama-3.3-70b. Виберіть таку назву, щоб використовувати лише цього провайдера. Звичайні назви залишаються в списку."
   },
   "models": {
     "title": "Моделі",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Максимум одночасових запитів на ключ",
+    "maxConcurrencyPerKeyHint": "Скільки запитів один ключ може виконувати одночасно. Якщо ключ зайнятий, відповідає інша вільна модель. Якщо вільних немає, запит чекає до 30 секунд.",
+    "maxConcurrencyPerKeyDefault": "За замовчуванням",
+    "maxConcurrencyPerKeyUnlimited": "Без обмежень",
+    "maxConcurrencyPerKeyAdd": "Обмежити провайдера"
   },
   "penaltyInspector": {
     "title": "Тиск фрезера",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Скинути все",
     "proxyInherited": "Використовується з {source}. Залиште поле порожнім, щоб зберегти його.",
     "proxyFromEnvLocked": "{source} задано на сервері, і він важливіший за це поле.",
+    "anthropicRefuse": "Відхиляти імена Claude без моделі",
+    "anthropicRefuseHint": "Якщо для сімейства вище вибрано «Авто», повертати помилку замість відповіді іншої моделі.",
+    "allowedWebsitesTitle": "Дозволені сайти",
+    "allowedWebsitesDesc": "Ці сайти можуть звертатися до сервера з браузера. Їм усе одно потрібен ваш ключ API.",
+    "requestLimitTitle": "Ліміт запитів",
+    "requestLimitDesc": "Запитів за хвилину з однієї IP-адреси. 0 означає без ліміту.",
+    "dailyRequestCapLabel": "Денний ліміт запитів",
+    "dailyTokenCapLabel": "Денний ліміт токенів",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Активація…",
     "keyHint": "Ваш ключ міститься в електронному листі про покупку та на сторінці після оформлення замовлення. Загубив?",
     "recoverKey": "Відновіть його на сайті",
-    "upsellTitle": "Почніть жити за 19 доларів на рік",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ на рік",
     "upsellDescription": "Нові безкоштовні моделі одразу після їх появи, а не через 30 днів. Один ключ, кожен пристрій. Скасувати будь-коли; маршрутизатор залишається вільним назавжди.",
     "goPremium": "Перейти на Premium",
     "bundled": "в комплекті",
-    "planGeneric": "Преміум"
+    "planGeneric": "Преміум",
+    "aheadLabel": "Нові моделі в живому каналі, яких ще немає в безкоштовному каталозі",
+    "ownKeys": "Запити й надалі використовують ваші власні ключі провайдерів та їхні безкоштовні ліміти."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Щось пішло не так",
@@ -1334,7 +1353,9 @@
       "intro": "Підключіть інструменти кодування до єдиного шлюзу безкоштовних моделей зі згенерованою конфігурацією, безпечною для резервного копіювання.",
       "all": "Агенти",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "Програма ChatGPT для комп'ютера використовує ці самі налаштування, тому вона теж перейде на FreeLLMAPI. Скасувати це можна тут будь-коли.",
+      "undone": "Попередні налаштування відновлено. Перезапустіть {name} і програму ChatGPT, якщо вони відкриті."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Робочі ключі: {healthy}/{total}"
   },
   "decision": {
     "tab": "Рішення",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Пауза до {time}",
     "keyPaused": "Пауза через ліміти",
     "groupPaused": "{count} на паузі"
+  },
+  "agentLink": {
+    "title": "Підключити агента",
+    "body": "{client} на цьому комп'ютері хоче використовувати ваш роутер FreeLLMAPI.",
+    "code": "Перевірте, що агент показує той самий код:",
+    "access": "Після схвалення він отримає ваш єдиний API-ключ, а MCP-сервер буде ввімкнено. Ключів провайдерів він не бачить.",
+    "approve": "Схвалити",
+    "deny": "Відхилити",
+    "approved": "Підключено. Поверніться до агента, щоб продовжити.",
+    "denied": "Запит відхилено. Нічого не передано.",
+    "expired": "Термін дії запиту минув, або його вже використано. Попросіть агента підключитися знову."
+  },
+  "tiers": {
+    "title": "Рівні пріоритету",
+    "description": "Необов’язковий суворий порядок груп моделей у цьому ланцюжку. Без рівнів маршрутизація працює як зараз.",
+    "count": "Рівнів: {count}",
+    "add": "Додати рівень",
+    "defaultName": "Рівень {n}",
+    "namePlaceholder": "Назва рівня",
+    "nameRequired": "Кожен рівень повинен мати назву.",
+    "untieredHint": "Після рівнів: інші моделі ({count}), порядок задає стратегія маршрутизації.",
+    "delete": "Видалити рівень",
+    "saveFailed": "Не вдалося зберегти рівні.",
+    "loadFailed": "Не вдалося завантажити рівні."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

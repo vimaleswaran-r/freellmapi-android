@@ -104,7 +104,8 @@
     "failures": "अपयश",
     "dismiss": "डिसमिस करा",
     "undo": "Undo",
-    "status": "स्थिती"
+    "status": "स्थिती",
+    "add": "जोडा"
   },
   "settings": {
     "title": "सेटिंग्ज",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "मॉडेल यादी लोड करणारी ॲप्स, जसे Open WebUI, फक्त आत्ता विनंती स्वीकारू शकणारी मॉडेल्स पाहतील. मॉडेल तयार होताच पुन्हा दिसेल. ॲप अजूनही पूर्ण यादी मागू शकते.",
     "keepPartialAnswers": "अर्धवट उत्तरे ठेवा",
     "keepPartialAnswersHelp": "स्ट्रीम होत असलेल्या चॅट उत्तरादरम्यान प्रदाता अयशस्वी झाल्यास, उत्तर त्रुटीऐवजी आतापर्यंतच्या मजकुरावर संपते. फक्त /v1/chat/completions साठी.",
-    "updateNowSlow": "नेहमीपेक्षा जास्त वेळ लागत आहे. पूर्ण झाल्यावर पान पुन्हा लोड होईल."
+    "updateNowSlow": "नेहमीपेक्षा जास्त वेळ लागत आहे. पूर्ण झाल्यावर पान पुन्हा लोड होईल.",
+    "providerModels": "प्रत्येक प्रदात्याची मॉडेल्स वेगळी दाखवा",
+    "providerModelsHelp": "मॉडेल यादी लोड करणाऱ्या अ‍ॅप्सना, जसे Open WebUI, groq:llama-3.3-70b सारखी नावेही दिसतात. फक्त तोच प्रदाता वापरण्यासाठी असे नाव निवडा. नेहमीची नावे यादीत राहतात."
   },
   "models": {
     "title": "मॉडेल्स",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "प्रति की एकाच वेळी कमाल विनंत्या",
+    "maxConcurrencyPerKeyHint": "एक की एकाच वेळी किती विनंत्या चालवू शकते. की व्यस्त असल्यास दुसरे मोकळे मॉडेल उत्तर देते. एकही मोकळे नसल्यास विनंती 30 सेकंदांपर्यंत थांबते.",
+    "maxConcurrencyPerKeyDefault": "डीफॉल्ट",
+    "maxConcurrencyPerKeyUnlimited": "अमर्याद",
+    "maxConcurrencyPerKeyAdd": "एका प्रदात्यावर मर्यादा घाला"
   },
   "penaltyInspector": {
     "title": "राउटर दबाव",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "सर्व रीसेट करा",
     "proxyInherited": "{source} मधून वापरात आहे. ते ठेवण्यासाठी फील्ड रिकामे ठेवा.",
     "proxyFromEnvLocked": "{source} सर्व्हरवर सेट आहे आणि या फील्डपेक्षा प्राधान्य घेते.",
+    "anthropicRefuse": "मॉडेल नसलेली Claude नावे नाकारा",
+    "anthropicRefuseHint": "वरील एखादे कुटुंब ऑटोवर असेल, तेव्हा दुसऱ्या मॉडेलच्या उत्तराऐवजी त्रुटी परत करा.",
+    "allowedWebsitesTitle": "परवानगी असलेल्या वेबसाइट",
+    "allowedWebsitesDesc": "या वेबसाइट ब्राउझरवरून या सर्व्हरला कॉल करू शकतात. त्यांना तरीही तुमची API की लागते.",
+    "requestLimitTitle": "विनंती मर्यादा",
+    "requestLimitDesc": "एका IP पत्त्यावरून प्रति मिनिट विनंत्या. 0 म्हणजे मर्यादा नाही.",
+    "dailyRequestCapLabel": "दैनिक विनंती मर्यादा",
+    "dailyTokenCapLabel": "दैनिक टोकन मर्यादा",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "सक्रिय करत आहे...",
     "keyHint": "तुमची की तुमच्या खरेदी ईमेलमध्ये आणि पोस्ट-चेकआउट पृष्ठावर आहे. ते हरवले?",
     "recoverKey": "वेबसाइटवर ते पुनर्प्राप्त करा",
-    "upsellTitle": "$19 प्रति वर्ष लाइव्ह व्हा",
+    "upsellTitle": "FreeLLMAPI Premium: $19 प्रति वर्ष",
     "upsellDescription": "30 दिवसांऐवजी नवीन विनामूल्य मॉडेल ज्या क्षणी अस्तित्वात आहेत. एक की, प्रत्येक उपकरण. कधीही रद्द करा; राउटर कायमचा मोकळा राहतो.",
     "goPremium": "प्रीमियम वर जा",
     "bundled": "बंडल",
-    "planGeneric": "प्रीमियम"
+    "planGeneric": "प्रीमियम",
+    "aheadLabel": "थेट फीडमधील नवीन मॉडेल जे अद्याप मोफत कॅटलॉगमध्ये नाहीत",
+    "ownKeys": "विनंत्या अजूनही तुमच्या स्वतःच्या प्रदाता की आणि प्रदात्यांच्या मोफत मर्यादा वापरतात."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "काहीतरी चूक झाली",
@@ -1334,7 +1353,9 @@
       "intro": "जनरेट केलेल्या, बॅकअप-सुरक्षित कॉन्फिगरेशनसह कोडिंग साधने एका मोफत-मॉडेल गेटवेशी जोडा.",
       "all": "एजंट",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT डेस्कटॉप अ‍ॅप हीच सेटिंग्ज वापरते, त्यामुळे तेही FreeLLMAPI वर जाईल. तुम्ही हे येथे कधीही पूर्ववत करू शकता.",
+      "undone": "तुमच्या आधीच्या सेटिंग्ज परत आल्या आहेत. {name} आणि ChatGPT डेस्कटॉप अ‍ॅप उघडे असल्यास पुन्हा सुरू करा."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "चालू की: {healthy}/{total}"
   },
   "decision": {
     "tab": "निर्णय",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "{time} पर्यंत थांबले",
     "keyPaused": "मोफत मर्यादेमुळे थांबले",
     "groupPaused": "{count} थांबल्या"
+  },
+  "agentLink": {
+    "title": "एजंट कनेक्ट करा",
+    "body": "या संगणकावरील {client} तुमचा FreeLLMAPI राउटर वापरू इच्छितो.",
+    "code": "तुमचा एजंट हाच कोड दाखवत असल्याची खात्री करा:",
+    "access": "मंजुरी दिल्यावर त्याला तुमची एकत्रित API की मिळते आणि MCP सर्व्हर सुरू होतो. तो तुमच्या प्रदात्यांच्या की पाहू शकत नाही.",
+    "approve": "मंजूर करा",
+    "deny": "नाकारा",
+    "approved": "कनेक्ट झाले. पुढे जाण्यासाठी तुमच्या एजंटकडे परत जा.",
+    "denied": "विनंती नाकारली. काहीही शेअर केले नाही.",
+    "expired": "ही विनंती कालबाह्य झाली आहे किंवा आधीच वापरली गेली आहे. तुमच्या एजंटला पुन्हा कनेक्ट करायला सांगा."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

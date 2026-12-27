@@ -104,7 +104,8 @@
     "failures": "ความล้มเหลว",
     "dismiss": "ยกเลิก",
     "undo": "Undo",
-    "status": "สถานะ"
+    "status": "สถานะ",
+    "add": "เพิ่ม"
   },
   "settings": {
     "title": "การตั้งค่า",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "แอปที่โหลดรายการโมเดล เช่น Open WebUI จะเห็นเฉพาะโมเดลที่รับคำขอได้ในตอนนี้ โมเดลจะกลับมาแสดงทันทีที่พร้อม แอปยังขอรายการทั้งหมดได้เหมือนเดิม",
     "keepPartialAnswers": "เก็บคำตอบบางส่วนไว้",
     "keepPartialAnswersHelp": "หากผู้ให้บริการล้มเหลวระหว่างการสตรีมคำตอบแชต คำตอบจะจบด้วยข้อความที่ได้รับแล้วแทนข้อผิดพลาด ใช้กับ /v1/chat/completions เท่านั้น",
-    "updateNowSlow": "ใช้เวลานานกว่าปกติ หน้าจะโหลดใหม่เมื่อเสร็จ"
+    "updateNowSlow": "ใช้เวลานานกว่าปกติ หน้าจะโหลดใหม่เมื่อเสร็จ",
+    "providerModels": "แสดงโมเดลของผู้ให้บริการแต่ละรายแยกกัน",
+    "providerModelsHelp": "แอปที่โหลดรายการโมเดล เช่น Open WebUI จะเห็นชื่ออย่าง groq:llama-3.3-70b ด้วย เลือกชื่อนั้นเพื่อใช้เฉพาะผู้ให้บริการรายนั้น ชื่อปกติยังอยู่ในรายการ"
   },
   "models": {
     "title": "โมเดล",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "จำนวนคำขอพร้อมกันสูงสุดต่อคีย์",
+    "maxConcurrencyPerKeyHint": "จำนวนคำขอที่คีย์หนึ่งทำงานได้พร้อมกัน เมื่อคีย์ไม่ว่าง โมเดลอื่นที่ว่างจะตอบแทน หากไม่มีโมเดลใดว่าง คำขอจะรอสูงสุด 30 วินาที",
+    "maxConcurrencyPerKeyDefault": "ค่าเริ่มต้น",
+    "maxConcurrencyPerKeyUnlimited": "ไม่จำกัด",
+    "maxConcurrencyPerKeyAdd": "จำกัดผู้ให้บริการหนึ่งราย"
   },
   "penaltyInspector": {
     "title": "แรงดันเราเตอร์",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "รีเซ็ตทั้งหมด",
     "proxyInherited": "กำลังใช้จาก {source} เว้นช่องว่างไว้เพื่อใช้ต่อ",
     "proxyFromEnvLocked": "{source} ตั้งค่าไว้บนเซิร์ฟเวอร์และมีผลเหนือช่องนี้",
+    "anthropicRefuse": "ปฏิเสธชื่อ Claude ที่ไม่มีโมเดล",
+    "anthropicRefuseHint": "เมื่อตระกูลด้านบนตั้งเป็นอัตโนมัติ ให้ส่งข้อผิดพลาดแทนคำตอบจากโมเดลอื่น",
+    "allowedWebsitesTitle": "เว็บไซต์ที่อนุญาต",
+    "allowedWebsitesDesc": "เว็บไซต์เหล่านี้เรียกใช้เซิร์ฟเวอร์นี้จากเบราว์เซอร์ได้ แต่ยังต้องใช้คีย์ API ของคุณ",
+    "requestLimitTitle": "ขีดจำกัดคำขอ",
+    "requestLimitDesc": "จำนวนคำขอต่อนาทีจากที่อยู่ IP เดียว 0 หมายถึงไม่จำกัด",
+    "dailyRequestCapLabel": "ขีดจำกัดคำขอรายวัน",
+    "dailyTokenCapLabel": "ขีดจำกัดโทเคนรายวัน",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "กำลังเปิดใช้งาน...",
     "keyHint": "รหัสของคุณอยู่ในอีเมลการซื้อและในหน้าชำระเงินหลังการชำระเงิน ลืมมันไปเหรอ?",
     "recoverKey": "กู้คืนได้บนเว็บไซต์",
-    "upsellTitle": "ถ่ายทอดสดในราคา $19 ต่อปี",
+    "upsellTitle": "FreeLLMAPI Premium: $19 ต่อปี",
     "upsellDescription": "รุ่นฟรีใหม่ทันทีที่มีอยู่ แทนที่จะเป็น 30 วันต่อมา กุญแจดอกเดียวทุกอุปกรณ์ ยกเลิกได้ตลอดเวลา เราเตอร์จะใช้งานได้ฟรีตลอดไป",
     "goPremium": "ไปแบบพรีเมียม",
     "bundled": "รวมกลุ่ม",
-    "planGeneric": "พรีเมี่ยม"
+    "planGeneric": "พรีเมี่ยม",
+    "aheadLabel": "โมเดลใหม่ในฟีดสดที่ยังไม่มีในแค็ตตาล็อกฟรี",
+    "ownKeys": "คำขอยังคงใช้คีย์ผู้ให้บริการของคุณเองและโควตาฟรีของผู้ให้บริการ"
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "มีบางอย่างผิดพลาด",
@@ -1334,7 +1353,9 @@
       "intro": "เชื่อมต่อเครื่องมือเขียนโค้ดกับเกตเวย์โมเดลฟรีเดียวด้วยการกำหนดค่าที่สร้างให้และปลอดภัยต่อการสำรองข้อมูล",
       "all": "เอเจนต์",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "แอป ChatGPT บนเดสก์ท็อปใช้การตั้งค่าเดียวกันนี้ จึงเปลี่ยนมาใช้ FreeLLMAPI ด้วย คุณเลิกทำได้ที่นี่ทุกเมื่อ",
+      "undone": "การตั้งค่าเดิมของคุณกลับมาแล้ว หากเปิด {name} และแอป ChatGPT บนเดสก์ท็อปอยู่ ให้เริ่มใหม่"
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "คีย์ที่ใช้งานได้: {healthy}/{total}"
   },
   "decision": {
     "tab": "การตัดสินใจ",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "หยุดชั่วคราวถึง {time}",
     "keyPaused": "หยุดชั่วคราวตามขีดจำกัดฟรี",
     "groupPaused": "หยุดชั่วคราว {count}"
+  },
+  "agentLink": {
+    "title": "เชื่อมต่อเอเจนต์",
+    "body": "{client} บนคอมพิวเตอร์เครื่องนี้ต้องการใช้เราเตอร์ FreeLLMAPI ของคุณ",
+    "code": "ตรวจสอบว่าเอเจนต์ของคุณแสดงรหัสเดียวกัน:",
+    "access": "เมื่ออนุมัติ เอเจนต์จะได้รับคีย์ API แบบรวมของคุณและเซิร์ฟเวอร์ MCP จะเปิดใช้งาน เอเจนต์ไม่สามารถเห็นคีย์ผู้ให้บริการของคุณ",
+    "approve": "อนุมัติ",
+    "deny": "ปฏิเสธ",
+    "approved": "เชื่อมต่อแล้ว กลับไปที่เอเจนต์ของคุณเพื่อดำเนินการต่อ",
+    "denied": "ปฏิเสธคำขอแล้ว ไม่มีการแชร์ข้อมูลใด",
+    "expired": "คำขอนี้หมดอายุหรือถูกใช้ไปแล้ว ขอให้เอเจนต์ของคุณเชื่อมต่ออีกครั้ง"
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

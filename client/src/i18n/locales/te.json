@@ -104,7 +104,8 @@
     "failures": "వైఫల్యాలు",
     "dismiss": "తొలగించు",
     "undo": "Undo",
-    "status": "స్థితి"
+    "status": "స్థితి",
+    "add": "జోడించు"
   },
   "settings": {
     "title": "సెట్టింగ్‌లు",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "మోడల్ జాబితాను లోడ్ చేసే యాప్‌లు, ఉదాహరణకు Open WebUI, ఇప్పుడే అభ్యర్థనను స్వీకరించగల మోడల్‌లను మాత్రమే చూస్తాయి. మోడల్ సిద్ధమైన వెంటనే మళ్లీ కనిపిస్తుంది. యాప్ ఇప్పటికీ పూర్తి జాబితాను అడగవచ్చు.",
     "keepPartialAnswers": "పాక్షిక సమాధానాలు ఉంచు",
     "keepPartialAnswersHelp": "స్ట్రీమ్ అవుతున్న చాట్ సమాధానం మధ్యలో ప్రొవైడర్ విఫలమైతే, సమాధానం లోపానికి బదులు ఇప్పటివరకు వచ్చిన వచనంతో ముగుస్తుంది. /v1/chat/completions కోసం మాత్రమే.",
-    "updateNowSlow": "సాధారణం కంటే ఎక్కువ సమయం పడుతోంది. పూర్తయ్యాక పేజీ మళ్లీ లోడ్ అవుతుంది."
+    "updateNowSlow": "సాధారణం కంటే ఎక్కువ సమయం పడుతోంది. పూర్తయ్యాక పేజీ మళ్లీ లోడ్ అవుతుంది.",
+    "providerModels": "ప్రతి ప్రొవైడర్ మోడళ్లను విడిగా చూపించు",
+    "providerModelsHelp": "Open WebUI వంటి మోడల్ జాబితాను లోడ్ చేసే యాప్‌లు groq:llama-3.3-70b వంటి పేర్లను కూడా చూస్తాయి. ఆ ప్రొవైడర్‌ను మాత్రమే ఉపయోగించడానికి అలాంటి పేరును ఎంచుకోండి. సాధారణ పేర్లు జాబితాలో ఉంటాయి."
   },
   "models": {
     "title": "మోడల్స్",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "ఒక్కో కీకి ఒకేసారి గరిష్ఠ అభ్యర్థనలు",
+    "maxConcurrencyPerKeyHint": "ఒక కీ ఒకేసారి ఎన్ని అభ్యర్థనలను నడపగలదు. కీ బిజీగా ఉంటే ఖాళీగా ఉన్న మరో మోడల్ సమాధానం ఇస్తుంది. ఏదీ ఖాళీగా లేకపోతే అభ్యర్థన 30 సెకన్ల వరకు వేచి ఉంటుంది.",
+    "maxConcurrencyPerKeyDefault": "డిఫాల్ట్",
+    "maxConcurrencyPerKeyUnlimited": "అపరిమితం",
+    "maxConcurrencyPerKeyAdd": "ఒక ప్రొవైడర్‌ను పరిమితం చేయండి"
   },
   "penaltyInspector": {
     "title": "రూటర్ ఒత్తిడి",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "అన్నీ రీసెట్ చేయి",
     "proxyInherited": "{source} నుండి వాడుకలో ఉంది. దాన్ని ఉంచడానికి ఫీల్డ్‌ను ఖాళీగా వదలండి.",
     "proxyFromEnvLocked": "{source} సర్వర్‌లో సెట్ చేయబడింది, ఇది ఈ ఫీల్డ్ కంటే ముందు వస్తుంది.",
+    "anthropicRefuse": "మోడల్ లేని Claude పేర్లను తిరస్కరించు",
+    "anthropicRefuseHint": "పై కుటుంబం ఆటోలో ఉన్నప్పుడు, మరో మోడల్ సమాధానానికి బదులు లోపాన్ని ఇవ్వండి.",
+    "allowedWebsitesTitle": "అనుమతించిన వెబ్‌సైట్‌లు",
+    "allowedWebsitesDesc": "ఈ వెబ్‌సైట్‌లు బ్రౌజర్ నుండి ఈ సర్వర్‌ను కాల్ చేయగలవు. వాటికి ఇప్పటికీ మీ API కీ అవసరం.",
+    "requestLimitTitle": "అభ్యర్థన పరిమితి",
+    "requestLimitDesc": "ఒక IP చిరునామా నుండి నిమిషానికి అభ్యర్థనలు. 0 అంటే పరిమితి లేదు.",
+    "dailyRequestCapLabel": "రోజువారీ అభ్యర్థన పరిమితి",
+    "dailyTokenCapLabel": "రోజువారీ టోకెన్ పరిమితి",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "సక్రియం చేస్తోంది...",
     "keyHint": "మీ కీ మీ కొనుగోలు ఇమెయిల్‌లో మరియు పోస్ట్-చెక్అవుట్ పేజీలో ఉంది. పోగొట్టుకున్నారా?",
     "recoverKey": "వెబ్‌సైట్‌లో దాన్ని తిరిగి పొందండి",
-    "upsellTitle": "సంవత్సరానికి $19కి ప్రత్యక్ష ప్రసారం చేయండి",
+    "upsellTitle": "FreeLLMAPI Premium: సంవత్సరానికి $19",
     "upsellDescription": "కొత్త ఉచిత మోడల్‌లు 30 రోజుల తర్వాత కాకుండా అవి ఉనికిలో ఉన్న క్షణంలోనే ఉంటాయి. ఒక కీ, ప్రతి పరికరం. ఎప్పుడైనా రద్దు చేయండి; రూటర్ ఎప్పటికీ ఉచితంగా ఉంటుంది.",
     "goPremium": "ప్రీమియంకు వెళ్లండి",
     "bundled": "కట్టలుగా",
-    "planGeneric": "ప్రీమియం"
+    "planGeneric": "ప్రీమియం",
+    "aheadLabel": "ప్రత్యక్ష ఫీడ్‌లో ఉండి, ఉచిత కేటలాగ్‌లో ఇంకా లేని కొత్త మోడల్‌లు",
+    "ownKeys": "అభ్యర్థనలు ఇప్పటికీ మీ సొంత ప్రొవైడర్ కీలను, ప్రొవైడర్ల ఉచిత పరిమితులను ఉపయోగిస్తాయి."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "ఏదో తప్పు జరిగింది",
@@ -1334,7 +1353,9 @@
       "intro": "జనరేట్ చేయబడిన, బ్యాకప్-సురక్షిత కాన్ఫిగరేషన్‌తో కోడింగ్ సాధనాలను ఒకే ఉచిత-మోడల్ గేట్‌వేకు కనెక్ట్ చేయండి.",
       "all": "ఏజెంట్లు",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT డెస్క్‌టాప్ యాప్ కూడా ఇవే సెట్టింగ్‌లను వాడుతుంది, కాబట్టి అది కూడా FreeLLMAPIకి మారుతుంది. మీరు ఇక్కడ ఎప్పుడైనా దీన్ని రద్దు చేయవచ్చు.",
+      "undone": "మీ మునుపటి సెట్టింగ్‌లు తిరిగి వచ్చాయి. {name}, ChatGPT డెస్క్‌టాప్ యాప్ తెరిచి ఉంటే మళ్లీ ప్రారంభించండి."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "పని చేస్తున్న కీలు: {healthy}/{total}"
   },
   "decision": {
     "tab": "నిర్ణయం",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "{time} వరకు ఆగింది",
     "keyPaused": "ఉచిత పరిమితి వల్ల ఆగింది",
     "groupPaused": "{count} ఆగాయి"
+  },
+  "agentLink": {
+    "title": "ఏజెంట్‌ను కనెక్ట్ చేయండి",
+    "body": "ఈ కంప్యూటర్‌లోని {client} మీ FreeLLMAPI రౌటర్‌ను ఉపయోగించాలనుకుంటోంది.",
+    "code": "మీ ఏజెంట్ ఇదే కోడ్ చూపిస్తోందో లేదో చూడండి:",
+    "access": "ఆమోదిస్తే దానికి మీ ఏకీకృత API కీ అందుతుంది, MCP సర్వర్ ఆన్ అవుతుంది. అది మీ ప్రొవైడర్ కీలను చూడలేదు.",
+    "approve": "ఆమోదించు",
+    "deny": "తిరస్కరించు",
+    "approved": "కనెక్ట్ అయింది. కొనసాగించడానికి మీ ఏజెంట్‌కు తిరిగి వెళ్లండి.",
+    "denied": "అభ్యర్థన తిరస్కరించబడింది. ఏదీ షేర్ కాలేదు.",
+    "expired": "ఈ అభ్యర్థన గడువు ముగిసింది లేదా ఇప్పటికే ఉపయోగించబడింది. మళ్లీ కనెక్ట్ చేయమని మీ ఏజెంట్‌ను అడగండి."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

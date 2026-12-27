@@ -104,7 +104,8 @@
     "failures": "Kudarák",
     "dismiss": "Feladás",
     "undo": "Undo",
-    "status": "Státusz"
+    "status": "Státusz",
+    "add": "Hozzáadás"
   },
   "settings": {
     "title": "Beállítások",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "A modellistát betöltő alkalmazások, például az Open WebUI, csak azokat a modelleket látják, amelyek most fogadni tudnak egy kérést. Egy modell újra megjelenik, amint lehet. Az alkalmazás továbbra is kérheti a teljes listát.",
     "keepPartialAnswers": "Részleges válaszok megtartása",
     "keepPartialAnswersHelp": "Ha egy szolgáltató egy streamelt csevegőválasz közben hibázik, a válasz az eddigi szöveggel zárul hiba helyett. Csak a /v1/chat/completions végponthoz.",
-    "updateNowSlow": "A szokásosnál tovább tart. Az oldal a végén újratöltődik."
+    "updateNowSlow": "A szokásosnál tovább tart. Az oldal a végén újratöltődik.",
+    "providerModels": "Az egyes szolgáltatók modelljeinek külön listázása",
+    "providerModelsHelp": "A modelllistát betöltő alkalmazások, például az Open WebUI, a groq:llama-3.3-70b típusú neveket is látják. Válassz egy ilyet, ha csak azt a szolgáltatót szeretnéd használni. A szokásos nevek a listában maradnak."
   },
   "models": {
     "title": "Modellek",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Egyszerre futó kérések maximuma kulcsenként",
+    "maxConcurrencyPerKeyHint": "Hány kérést futtathat egy kulcs egyszerre. Ha a kulcs foglalt, egy másik szabad modell válaszol. Ha egyik sem szabad, a kérés legfeljebb 30 másodpercig vár.",
+    "maxConcurrencyPerKeyDefault": "Alapértelmezett",
+    "maxConcurrencyPerKeyUnlimited": "Korlátlan",
+    "maxConcurrencyPerKeyAdd": "Egy szolgáltató korlátozása"
   },
   "penaltyInspector": {
     "title": "Router nyomás",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Összes visszaállítása",
     "proxyInherited": "Használatban: {source}. A megtartásához hagyja üresen a mezőt.",
     "proxyFromEnvLocked": "A(z) {source} a szerveren van beállítva, és felülírja ezt a mezőt.",
+    "anthropicRefuse": "Modell nélküli Claude-nevek elutasítása",
+    "anthropicRefuseHint": "Ha egy fenti család Automatikus, hibát ad vissza egy másik modell válasza helyett.",
+    "allowedWebsitesTitle": "Engedélyezett webhelyek",
+    "allowedWebsitesDesc": "Ezek a webhelyek böngészőből hívhatják ezt a szervert. Az API-kulcsodra továbbra is szükségük van.",
+    "requestLimitTitle": "Kéréskorlát",
+    "requestLimitDesc": "Kérések száma percenként egy IP-címről. A 0 azt jelenti, hogy nincs korlát.",
+    "dailyRequestCapLabel": "Napi kérési keret",
+    "dailyTokenCapLabel": "Napi token keret",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Aktiválva...",
     "keyHint": "A kulcsod a vásárlási e-mailben és a fizetés utáni oldalon található. Elvesztetted?",
     "recoverKey": "Szerezd vissza a weboldalon",
-    "upsellTitle": "Élj évi 19 dollárért",
+    "upsellTitle": "FreeLLMAPI Premium: évi 19 $",
     "upsellDescription": "Új ingyenes modellek már abban a pillanatban, amikor megvannak, nem pedig 30 nappal később. Egy kulcs, minden eszköz. Bármikor lemondhatod; A router örökre szabad marad.",
     "goPremium": "Go Premium",
     "bundled": "csomagolt",
-    "planGeneric": "Prémium"
+    "planGeneric": "Prémium",
+    "aheadLabel": "Új modellek az élő hírfolyamban, amelyek még nincsenek az ingyenes katalógusban",
+    "ownKeys": "A kérések továbbra is a saját szolgáltatói kulcsaidat és a szolgáltatók ingyenes kereteit használják."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Valami rosszul ment",
@@ -1334,7 +1353,9 @@
       "intro": "Kösd össze a kódolóeszközöket egyetlen ingyenes modellátjáróval, generált, mentésbiztos konfigurációval.",
       "all": "Ügynökök",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "A ChatGPT asztali alkalmazás ugyanezeket a beállításokat használja, ezért az is átvált a FreeLLMAPI-ra. Ezt itt bármikor visszavonhatod.",
+      "undone": "A korábbi beállításaid visszaálltak. Indítsd újra a(z) {name} és a ChatGPT asztali alkalmazást, ha nyitva vannak."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Működő kulcsok: {healthy}/{total}"
   },
   "decision": {
     "tab": "Döntés",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Szünetel eddig: {time}",
     "keyPaused": "Szünetel (ingyenes limit)",
     "groupPaused": "{count} szünetel"
+  },
+  "agentLink": {
+    "title": "Ügynök csatlakoztatása",
+    "body": "A(z) {client} ezen a számítógépen használni szeretné a FreeLLMAPI routerét.",
+    "code": "Ellenőrizze, hogy az ügynöke ugyanezt a kódot mutatja-e:",
+    "access": "A jóváhagyással megkapja az egységes API-kulcsát, és bekapcsol az MCP-kiszolgáló. A szolgáltatói kulcsait nem láthatja.",
+    "approve": "Jóváhagyás",
+    "deny": "Elutasítás",
+    "approved": "Csatlakoztatva. A folytatáshoz térjen vissza az ügynökéhez.",
+    "denied": "A kérés elutasítva. Semmi sem lett megosztva.",
+    "expired": "Ez a kérés lejárt, vagy már felhasználták. Kérje meg az ügynökét, hogy csatlakozzon újra."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

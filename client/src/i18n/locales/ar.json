@@ -4,7 +4,7 @@
     "playground": "ملعب",
     "keys": "مفاتيح",
     "analytics": "التحليلات",
-    "premium": "قسط",
+    "premium": "Premium",
     "upgrade": "ترقية",
     "settings": "الإعدادات",
     "signOut": "تسجيل الخروج",
@@ -104,7 +104,8 @@
     "failures": "الفشل",
     "dismiss": "استبعاد",
     "undo": "تراجع",
-    "status": "الحالة"
+    "status": "الحالة",
+    "add": "إضافة"
   },
   "settings": {
     "title": "الإعدادات",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "التطبيقات التي تحمّل قائمة النماذج، مثل Open WebUI، ترى فقط النماذج التي يمكنها استقبال طلب الآن. يظهر النموذج مجددًا فور أن يصبح جاهزًا. ولا يزال بإمكان التطبيق طلب القائمة الكاملة.",
     "keepPartialAnswers": "الاحتفاظ بالإجابات الجزئية",
     "keepPartialAnswersHelp": "إذا فشل مزوّد أثناء رد محادثة متدفق، ينتهي الرد بالنص الذي وصل حتى الآن بدلًا من خطأ. فقط لـ /v1/chat/completions.",
-    "updateNowSlow": "يستغرق وقتًا أطول من المعتاد. ستُعاد تحميل الصفحة عند الانتهاء."
+    "updateNowSlow": "يستغرق وقتًا أطول من المعتاد. ستُعاد تحميل الصفحة عند الانتهاء.",
+    "providerModels": "عرض نماذج كل مزود على حدة",
+    "providerModelsHelp": "التطبيقات التي تحمّل قائمة النماذج، مثل Open WebUI، ترى أيضًا أسماء مثل groq:llama-3.3-70b. اختر أحدها لاستخدام ذلك المزود فقط. تبقى الأسماء العادية في القائمة."
   },
   "models": {
     "title": "نماذج",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "أقصى عدد طلبات متزامنة لكل مفتاح",
+    "maxConcurrencyPerKeyHint": "عدد الطلبات التي يمكن لمفتاح واحد تنفيذها في الوقت نفسه. إذا كان المفتاح مشغولاً يجيب نموذج آخر متاح. وإذا لم يتوفر أي نموذج ينتظر الطلب حتى 30 ثانية.",
+    "maxConcurrencyPerKeyDefault": "افتراضية",
+    "maxConcurrencyPerKeyUnlimited": "غير محدود",
+    "maxConcurrencyPerKeyAdd": "تحديد مزوّد واحد"
   },
   "penaltyInspector": {
     "title": "ضغط جهاز التوجيه",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "إعادة تعيين الكل",
     "proxyInherited": "قيد الاستخدام من {source}. اترك الحقل فارغًا للإبقاء عليه.",
     "proxyFromEnvLocked": "{source} مضبوط على الخادم وله الأولوية على هذا الحقل.",
+    "anthropicRefuse": "رفض أسماء Claude التي ليس لها نموذج",
+    "anthropicRefuseHint": "عندما تكون إحدى العائلات أعلاه على الوضع التلقائي، يُرجع خطأ بدلًا من إجابة من نموذج آخر.",
+    "allowedWebsitesTitle": "المواقع المسموح بها",
+    "allowedWebsitesDesc": "يمكن لهذه المواقع استدعاء هذا الخادم من المتصفح. وما زالت تحتاج إلى مفتاح API الخاص بك.",
+    "requestLimitTitle": "حد الطلبات",
+    "requestLimitDesc": "عدد الطلبات في الدقيقة من عنوان IP واحد. 0 يعني بلا حد.",
+    "dailyRequestCapLabel": "الحد اليومي للطلبات",
+    "dailyTokenCapLabel": "الحد اليومي للرموز",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1160,7 +1176,7 @@
     "removeMember": "إزالة"
   },
   "premium": {
-    "title": "قسط",
+    "title": "Premium",
     "description": "كتالوج النماذج الحية، على كل جهاز.",
     "loading": "جارٍ التحميل…",
     "checkForUpdates": "التحقق من وجود تحديثات",
@@ -1173,8 +1189,8 @@
     "snapshotDescription": "الطبقة المجانية: يتم تحديث الكتالوج من خلال لقطة شهرية، ويتم فحصه تلقائيًا مرتين يوميًا. يقوم Premium بتحويل هذا إلى البث المباشر، الذي يتم تحديثه كل 2-3 أيام.",
     "lastSyncProblem": "مشكلة المزامنة الأخيرة: {error}",
     "license": "الترخيص",
-    "planAnnual": "قسط سنوي",
-    "planLifetime": "قسط مدى الحياة",
+    "planAnnual": "Premium سنوي",
+    "planLifetime": "Premium مدى الحياة",
     "expired": "انتهت صلاحيتها",
     "inactive": "غير نشط",
     "lifetimeNote": "ترخيص مدى الحياة: لا تنتهي صلاحيته أبدًا.",
@@ -1191,11 +1207,13 @@
     "activating": "جارٍ التنشيط…",
     "keyHint": "مفتاحك موجود في البريد الإلكتروني الخاص بالشراء وفي صفحة ما بعد الخروج. فقدت ذلك؟",
     "recoverKey": "استعادتها على الموقع",
-    "upsellTitle": "ابدأ البث المباشر مقابل 19 دولارًا سنويًا",
+    "upsellTitle": "FreeLLMAPI Premium: 19 دولارًا في السنة",
     "upsellDescription": "نماذج مجانية جديدة فور وجودها، بدلاً من مرور 30 يومًا. مفتاح واحد لكل جهاز. إلغاء في أي وقت؛ يبقى جهاز التوجيه مجانيًا إلى الأبد.",
     "goPremium": "اذهب إلى الإصدار المميز",
     "bundled": "المجمعة",
-    "planGeneric": "قسط"
+    "planGeneric": "Premium",
+    "aheadLabel": "نماذج جديدة في التغذية الحية وليست بعد في الكتالوج المجاني",
+    "ownKeys": "تظل الطلبات تستخدم مفاتيح المزوّدين الخاصة بك وحدود المزوّدين المجانية."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "حدث خطأ ما",
@@ -1334,7 +1353,9 @@
       "intro": "اربط أدوات البرمجة ببوابة واحدة للنماذج المجانية مع تكوين مُنشأ تلقائيًا وآمن للنسخ الاحتياطي.",
       "all": "الوكلاء",
       "find": "Search",
-      "cursor": "المحرّر القائم على الذكاء الاصطناعي؛ يمرّ عبر سحابة Cursor، لذا يحتاج عنوان URL عامًا."
+      "cursor": "المحرّر القائم على الذكاء الاصطناعي؛ يمرّ عبر سحابة Cursor، لذا يحتاج عنوان URL عامًا.",
+      "shared": "يستخدم تطبيق ChatGPT لسطح المكتب الإعدادات نفسها، لذلك سينتقل هو أيضًا إلى FreeLLMAPI. يمكنك التراجع من هنا في أي وقت.",
+      "undone": "عادت إعداداتك السابقة. أعد تشغيل {name} وتطبيق ChatGPT لسطح المكتب إذا كانا مفتوحين."
     },
     "descriptions": {
       "claude": "وكيل الطرفية من Anthropic: يخطط ويعدّل الملفات وينفّذ الأوامر داخل مستودعك.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "المفاتيح السليمة: {healthy}/{total}"
   },
   "decision": {
     "tab": "القرار",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "متوقف حتى {time}",
     "keyPaused": "متوقف بسبب الحدود المجانية",
     "groupPaused": "{count} متوقف"
+  },
+  "agentLink": {
+    "title": "ربط وكيل",
+    "body": "يريد {client} على هذا الكمبيوتر استخدام موجّه FreeLLMAPI الخاص بك.",
+    "code": "تأكد من أن وكيلك يعرض الرمز نفسه:",
+    "access": "الموافقة تمنحه مفتاح API الموحد الخاص بك وتشغّل خادم MCP. لا يمكنه رؤية مفاتيح المزوّدين.",
+    "approve": "موافقة",
+    "deny": "رفض",
+    "approved": "تم الاتصال. عُد إلى وكيلك للمتابعة.",
+    "denied": "تم رفض الطلب. لم تتم مشاركة أي شيء.",
+    "expired": "انتهت صلاحية هذا الطلب أو سبق استخدامه. اطلب من وكيلك الاتصال مرة أخرى."
+  },
+  "tiers": {
+    "title": "مستويات الأولوية",
+    "description": "ترتيب صارم اختياري لمجموعات النماذج في هذه السلسلة. بدون مستويات، يعمل التوجيه كما هو اليوم.",
+    "count": "المستويات: {count}",
+    "add": "إضافة مستوى",
+    "defaultName": "المستوى {n}",
+    "namePlaceholder": "اسم المستوى",
+    "nameRequired": "يجب أن يكون لكل مستوى اسم.",
+    "untieredHint": "بعد المستويات: النماذج الأخرى ({count})، مرتبة حسب استراتيجية التوجيه.",
+    "delete": "حذف المستوى",
+    "saveFailed": "تعذّر حفظ المستويات.",
+    "loadFailed": "تعذّر تحميل المستويات."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

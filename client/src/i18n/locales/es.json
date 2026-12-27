@@ -104,7 +104,8 @@
     "failures": "Fallos",
     "dismiss": "Descartar",
     "undo": "Deshacer",
-    "status": "Estado"
+    "status": "Estado",
+    "add": "Añadir"
   },
   "settings": {
     "title": "Configuración",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Las apps que cargan la lista de modelos, como Open WebUI, solo ven los modelos que pueden aceptar una solicitud en este momento. Un modelo vuelve a aparecer en cuanto puede. Una app aún puede pedir la lista completa.",
     "keepPartialAnswers": "Conservar respuestas parciales",
     "keepPartialAnswersHelp": "Si un proveedor falla durante una respuesta de chat en streaming, termina con el texto recibido, no con un error. Solo para /v1/chat/completions.",
-    "updateNowSlow": "Tarda más de lo normal. La página se recarga al terminar."
+    "updateNowSlow": "Tarda más de lo normal. La página se recarga al terminar.",
+    "providerModels": "Mostrar por separado los modelos de cada proveedor",
+    "providerModelsHelp": "Las apps que cargan la lista de modelos, como Open WebUI, también ven nombres como groq:llama-3.3-70b. Elige uno para usar solo ese proveedor. Los nombres normales siguen en la lista."
   },
   "models": {
     "title": "Modelos",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Máximo de solicitudes en curso por clave",
+    "maxConcurrencyPerKeyHint": "Cuántas solicitudes puede atender una clave a la vez. Si la clave está ocupada, responde otro modelo libre. Si no hay ninguno, la solicitud espera hasta 30 segundos.",
+    "maxConcurrencyPerKeyDefault": "Predeterminada",
+    "maxConcurrencyPerKeyUnlimited": "Ilimitado",
+    "maxConcurrencyPerKeyAdd": "Limitar un proveedor"
   },
   "penaltyInspector": {
     "title": "Presión del router",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Restablecer todo",
     "proxyInherited": "En uso desde {source}. Deja el campo vacío para mantenerlo.",
     "proxyFromEnvLocked": "{source} está definido en el servidor y tiene prioridad sobre este campo.",
+    "anthropicRefuse": "Rechazar nombres de Claude sin modelo",
+    "anthropicRefuseHint": "Si una familia de arriba está en Auto, devuelve un error en lugar de una respuesta de otro modelo.",
+    "allowedWebsitesTitle": "Sitios web permitidos",
+    "allowedWebsitesDesc": "Estos sitios web pueden llamar a este servidor desde un navegador. Siguen necesitando tu clave de API.",
+    "requestLimitTitle": "Límite de solicitudes",
+    "requestLimitDesc": "Solicitudes por minuto desde una dirección IP. 0 significa sin límite.",
+    "dailyRequestCapLabel": "Límite diario de solicitudes",
+    "dailyTokenCapLabel": "Límite diario de tokens",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Activando…",
     "keyHint": "Tu clave está en el correo de compra y en la página posterior al pago. ¿La perdiste?",
     "recoverKey": "Recupérala en el sitio web",
-    "upsellTitle": "Pásate al directo por 19 $ al año",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ al año",
     "upsellDescription": "Nuevos modelos gratuitos en cuanto existen, en lugar de 30 días después. Una clave, todos tus dispositivos. Cancela cuando quieras; el enrutador sigue siendo gratis para siempre.",
     "goPremium": "Hazte Premium",
     "bundled": "incluido",
-    "planGeneric": "Premium"
+    "planGeneric": "Premium",
+    "aheadLabel": "Modelos nuevos en la fuente en vivo que aún no están en el catálogo gratuito",
+    "ownKeys": "Las solicitudes siguen usando tus propias claves de proveedor y los límites gratuitos de cada proveedor."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Algo salió mal",
@@ -1334,7 +1353,9 @@
       "intro": "Conecta herramientas de programación a un único gateway de modelos gratuitos con configuración generada y respaldo seguro.",
       "all": "Agentes",
       "find": "Search",
-      "cursor": "El editor centrado en la IA; pasa por la nube de Cursor, así que necesita una URL pública."
+      "cursor": "El editor centrado en la IA; pasa por la nube de Cursor, así que necesita una URL pública.",
+      "shared": "La aplicación de escritorio de ChatGPT usa esta misma configuración, así que también pasa a FreeLLMAPI. Puedes deshacerlo aquí cuando quieras.",
+      "undone": "Se ha recuperado tu configuración anterior. Reinicia {name} y la aplicación de escritorio de ChatGPT si están abiertas."
     },
     "descriptions": {
       "claude": "El agente de terminal de Anthropic: planifica, edita archivos y ejecuta comandos en tu repositorio.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Claves en buen estado: {healthy}/{total}"
   },
   "decision": {
     "tab": "Decisión",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "En pausa hasta las {time}",
     "keyPaused": "En pausa por límites gratuitos",
     "groupPaused": "{count} en pausa"
+  },
+  "agentLink": {
+    "title": "Conectar un agente",
+    "body": "{client}, en este equipo, quiere usar tu router FreeLLMAPI.",
+    "code": "Comprueba que tu agente muestra el mismo código:",
+    "access": "Al aprobarlo recibe tu clave API unificada y se activa el servidor MCP. No puede ver tus claves de proveedores.",
+    "approve": "Aprobar",
+    "deny": "Rechazar",
+    "approved": "Conectado. Vuelve a tu agente para continuar.",
+    "denied": "Solicitud rechazada. No se compartió nada.",
+    "expired": "Esta solicitud caducó o ya se usó. Pide a tu agente que se conecte de nuevo."
+  },
+  "tiers": {
+    "title": "Niveles de prioridad",
+    "description": "Orden estricto opcional para grupos de modelos en esta cadena. Sin niveles, el enrutamiento funciona como hoy.",
+    "count": "{count} niveles",
+    "add": "Añadir nivel",
+    "defaultName": "Nivel {n}",
+    "namePlaceholder": "Nombre del nivel",
+    "nameRequired": "Cada nivel necesita un nombre.",
+    "untieredHint": "Después de los niveles: {count} modelos más, ordenados por la estrategia de enrutamiento.",
+    "delete": "Eliminar nivel",
+    "saveFailed": "No se pudieron guardar los niveles.",
+    "loadFailed": "No se pudieron cargar los niveles."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

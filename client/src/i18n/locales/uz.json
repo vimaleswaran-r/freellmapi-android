@@ -104,7 +104,8 @@
     "failures": "Muvaffaqiyatsizliklar",
     "dismiss": "Rad etish",
     "undo": "Undo",
-    "status": "Status"
+    "status": "Status",
+    "add": "Qo'shish"
   },
   "settings": {
     "title": "Sozlamalar",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Modellar ro'yxatini yuklaydigan ilovalar, masalan Open WebUI, faqat hozir so'rov qabul qila oladigan modellarni ko'radi. Model imkon bo'lishi bilan yana ko'rinadi. Ilova baribir to'liq ro'yxatni so'rashi mumkin.",
     "keepPartialAnswers": "Qisman javoblarni saqlash",
     "keepPartialAnswersHelp": "Provayder oqimli chat javobi paytida ishdan chiqsa, javob xato o‘rniga shu paytgacha kelgan matn bilan tugaydi. Faqat /v1/chat/completions uchun.",
-    "updateNowSlow": "Odatdagidan uzoqroq davom etmoqda. Tugagach sahifa qayta yuklanadi."
+    "updateNowSlow": "Odatdagidan uzoqroq davom etmoqda. Tugagach sahifa qayta yuklanadi.",
+    "providerModels": "Har bir provayder modellarini alohida ko‘rsatish",
+    "providerModelsHelp": "Model ro‘yxatini yuklaydigan ilovalar, masalan Open WebUI, groq:llama-3.3-70b kabi nomlarni ham ko‘radi. Faqat o‘sha provayderdan foydalanish uchun shunday nomni tanlang. Oddiy nomlar ro‘yxatda qoladi."
   },
   "models": {
     "title": "Modellar",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Har bir kalit uchun bir vaqtdagi eng ko‘p so‘rov",
+    "maxConcurrencyPerKeyHint": "Bitta kalit bir vaqtda nechta so‘rovni bajarishi mumkin. Kalit band bo‘lsa, boshqa bo‘sh model javob beradi. Bo‘sh model bo‘lmasa, so‘rov 30 soniyagacha kutadi.",
+    "maxConcurrencyPerKeyDefault": "Standart",
+    "maxConcurrencyPerKeyUnlimited": "Cheksiz",
+    "maxConcurrencyPerKeyAdd": "Bitta provayderni cheklash"
   },
   "penaltyInspector": {
     "title": "Router bosimi",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Hammasini tiklash",
     "proxyInherited": "{source} orqali ishlatilmoqda. Saqlab qolish uchun maydonni bo‘sh qoldiring.",
     "proxyFromEnvLocked": "{source} serverda o‘rnatilgan va bu maydondan ustun turadi.",
+    "anthropicRefuse": "Modeli yo'q Claude nomlarini rad etish",
+    "anthropicRefuseHint": "Yuqoridagi oila Avto holatida bo'lsa, boshqa model javobi o'rniga xato qaytaradi.",
+    "allowedWebsitesTitle": "Ruxsat berilgan saytlar",
+    "allowedWebsitesDesc": "Bu saytlar serverga brauzerdan murojaat qila oladi. Ularga baribir API kalitingiz kerak.",
+    "requestLimitTitle": "Soʻrovlar chegarasi",
+    "requestLimitDesc": "Bitta IP manzildan daqiqasiga soʻrovlar. 0 chegara yoʻqligini bildiradi.",
+    "dailyRequestCapLabel": "Kunlik so‘rov chegarasi",
+    "dailyTokenCapLabel": "Kunlik token chegarasi",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Faollashtirilmoqda…",
     "keyHint": "Sizning kalitingiz xaridingiz elektron pochtasida va to'lovdan keyingi sahifada. Yo'qotdingizmi?",
     "recoverKey": "Uni veb-saytda tiklang",
-    "upsellTitle": "Yiliga 19 dollarga jonli efirga chiqing",
+    "upsellTitle": "FreeLLMAPI Premium: yiliga $19",
     "upsellDescription": "Yangi bepul modellar 30 kundan keyin emas, balki mavjud bo'lgan paytda paydo bo'ladi. Bitta kalit, har bir qurilma. Istalgan vaqtda bekor qilish; router abadiy bepul qoladi.",
     "goPremium": "Premiumga o'ting",
     "bundled": "to'plangan",
-    "planGeneric": "Premium"
+    "planGeneric": "Premium",
+    "aheadLabel": "Jonli tasmadagi, bepul katalogda hali yo'q yangi modellar",
+    "ownKeys": "So'rovlar avvalgidek o'zingizning provayder kalitlaringiz va provayderlarning bepul limitlaridan foydalanadi."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Nimadir xato ketdi",
@@ -1334,7 +1353,9 @@
       "intro": "Kodlash vositalarini yaratilgan, zaxira nusxa uchun xavfsiz konfiguratsiya bilan yagona bepul model shlyuziga ulang.",
       "all": "Agentlar",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT kompyuter ilovasi ham shu sozlamalardan foydalanadi, shuning uchun u ham FreeLLMAPI'ga o'tadi. Buni shu yerda istalgan vaqtda bekor qilishingiz mumkin.",
+      "undone": "Avvalgi sozlamalaringiz tiklandi. {name} va ChatGPT kompyuter ilovasi ochiq bo'lsa, qayta ishga tushiring."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Ishlaydigan kalitlar: {healthy}/{total}"
   },
   "decision": {
     "tab": "Qaror",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "{time} gacha pauzada",
     "keyPaused": "Bepul limit sababli pauzada",
     "groupPaused": "{count} ta pauzada"
+  },
+  "agentLink": {
+    "title": "Agentni ulash",
+    "body": "Ushbu kompyuterdagi {client} FreeLLMAPI routeringizdan foydalanmoqchi.",
+    "code": "Agentingiz aynan shu kodni ko'rsatayotganini tekshiring:",
+    "access": "Tasdiqlansa, u yagona API kalitingizni oladi va MCP serveri yoqiladi. U provayder kalitlaringizni ko'ra olmaydi.",
+    "approve": "Tasdiqlash",
+    "deny": "Rad etish",
+    "approved": "Ulandi. Davom etish uchun agentingizga qayting.",
+    "denied": "So'rov rad etildi. Hech narsa ulashilmadi.",
+    "expired": "Bu so'rovning muddati tugagan yoki u allaqachon ishlatilgan. Agentingizdan qayta ulanishni so'rang."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

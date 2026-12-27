@@ -104,7 +104,8 @@
     "failures": "പരാജയങ്ങൾ",
     "dismiss": "പിരിച്ചുവിടുക",
     "undo": "Undo",
-    "status": "നില"
+    "status": "നില",
+    "add": "ചേർക്കുക"
   },
   "settings": {
     "title": "ക്രമീകരണങ്ങൾ",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "മോഡൽ ലിസ്റ്റ് ലോഡ് ചെയ്യുന്ന ആപ്പുകൾ, ഉദാഹരണത്തിന് Open WebUI, ഇപ്പോൾ അഭ്യർത്ഥന സ്വീകരിക്കാൻ കഴിയുന്ന മോഡലുകൾ മാത്രമേ കാണൂ. ഒരു മോഡൽ തയ്യാറായാലുടൻ വീണ്ടും കാണിക്കും. ആപ്പിന് ഇപ്പോഴും പൂർണ്ണ ലിസ്റ്റ് ആവശ്യപ്പെടാം.",
     "keepPartialAnswers": "ഭാഗിക ഉത്തരങ്ങൾ നിലനിർത്തുക",
     "keepPartialAnswersHelp": "സ്ട്രീം ചെയ്യുന്ന ചാറ്റ് മറുപടിക്കിടെ ദാതാവ് പരാജയപ്പെട്ടാൽ, മറുപടി പിശകിന് പകരം ഇതുവരെയുള്ള വാചകത്തോടെ അവസാനിക്കും. /v1/chat/completions ന് മാത്രം.",
-    "updateNowSlow": "സാധാരണയിലും കൂടുതൽ സമയമെടുക്കുന്നു. പൂർത്തിയാകുമ്പോൾ പേജ് വീണ്ടും ലോഡ് ചെയ്യും."
+    "updateNowSlow": "സാധാരണയിലും കൂടുതൽ സമയമെടുക്കുന്നു. പൂർത്തിയാകുമ്പോൾ പേജ് വീണ്ടും ലോഡ് ചെയ്യും.",
+    "providerModels": "ഓരോ ദാതാവിന്റെയും മോഡലുകൾ വെവ്വേറെ കാണിക്കുക",
+    "providerModelsHelp": "Open WebUI പോലെ മോഡൽ പട്ടിക ലോഡ് ചെയ്യുന്ന ആപ്പുകൾ groq:llama-3.3-70b പോലുള്ള പേരുകളും കാണും. ആ ദാതാവിനെ മാത്രം ഉപയോഗിക്കാൻ അത്തരം പേര് തിരഞ്ഞെടുക്കുക. സാധാരണ പേരുകൾ പട്ടികയിൽ തുടരും."
   },
   "models": {
     "title": "മോഡലുകൾ",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "ഒരു കീയ്ക്ക് ഒരേ സമയം പരമാവധി അഭ്യർത്ഥനകൾ",
+    "maxConcurrencyPerKeyHint": "ഒരു കീയ്ക്ക് ഒരേ സമയം എത്ര അഭ്യർത്ഥനകൾ പ്രവർത്തിപ്പിക്കാം. കീ തിരക്കിലാണെങ്കിൽ ഒഴിവുള്ള മറ്റൊരു മോഡൽ മറുപടി നൽകും. ഒന്നും ഒഴിവില്ലെങ്കിൽ അഭ്യർത്ഥന 30 സെക്കൻഡ് വരെ കാത്തിരിക്കും.",
+    "maxConcurrencyPerKeyDefault": "ഡിഫോൾട്ട്",
+    "maxConcurrencyPerKeyUnlimited": "പരിധിയില്ല",
+    "maxConcurrencyPerKeyAdd": "ഒരു ദാതാവിനെ പരിമിതപ്പെടുത്തുക"
   },
   "penaltyInspector": {
     "title": "റൂട്ടർ മർദ്ദം",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "എല്ലാം റീസെറ്റ് ചെയ്യുക",
     "proxyInherited": "{source}-ൽ നിന്ന് ഉപയോഗത്തിലാണ്. അത് നിലനിർത്താൻ ഫീൽഡ് ശൂന്യമായി വിടുക.",
     "proxyFromEnvLocked": "{source} സെർവറിൽ സജ്ജമാണ്, ഈ ഫീൽഡിനേക്കാൾ മുൻഗണന അതിനാണ്.",
+    "anthropicRefuse": "മോഡൽ ഇല്ലാത്ത Claude പേരുകൾ നിരസിക്കുക",
+    "anthropicRefuseHint": "മുകളിലുള്ള ഒരു കുടുംബം ഓട്ടോയിലാണെങ്കിൽ, മറ്റൊരു മോഡലിന്റെ മറുപടിക്ക് പകരം പിശക് നൽകുക.",
+    "allowedWebsitesTitle": "അനുവദിച്ച വെബ്‌സൈറ്റുകൾ",
+    "allowedWebsitesDesc": "ഈ വെബ്‌സൈറ്റുകൾക്ക് ബ്രൗസറിൽ നിന്ന് ഈ സെർവറിനെ വിളിക്കാം. അവയ്ക്ക് അപ്പോഴും നിങ്ങളുടെ API കീ വേണം.",
+    "requestLimitTitle": "അഭ്യർത്ഥന പരിധി",
+    "requestLimitDesc": "ഒരു IP വിലാസത്തിൽ നിന്ന് മിനിറ്റിൽ വരുന്ന അഭ്യർത്ഥനകൾ. 0 എന്നാൽ പരിധിയില്ല.",
+    "dailyRequestCapLabel": "പ്രതിദിന അഭ്യർത്ഥന പരിധി",
+    "dailyTokenCapLabel": "പ്രതിദിന ടോക്കൺ പരിധി",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "സജീവമാക്കുന്നു...",
     "keyHint": "നിങ്ങളുടെ കീ നിങ്ങളുടെ വാങ്ങൽ ഇമെയിലിലും പോസ്റ്റ് ചെക്ക്ഔട്ട് പേജിലും ഉണ്ട്. നഷ്ടപ്പെട്ടോ?",
     "recoverKey": "വെബ്സൈറ്റിൽ അത് വീണ്ടെടുക്കുക",
-    "upsellTitle": "ഒരു വർഷം $19-ന് ലൈവ് ചെയ്യുക",
+    "upsellTitle": "FreeLLMAPI Premium: വർഷത്തിൽ $19",
     "upsellDescription": "30 ദിവസത്തിന് ശേഷം പുതിയ സൗജന്യ മോഡലുകൾ നിലവിലുള്ള നിമിഷം. ഒരു കീ, ഓരോ ഉപകരണവും. എപ്പോൾ വേണമെങ്കിലും റദ്ദാക്കുക; റൂട്ടർ എന്നേക്കും സൗജന്യമായി നിലകൊള്ളുന്നു.",
     "goPremium": "പ്രീമിയം പോകൂ",
     "bundled": "ബണ്ടിൽ",
-    "planGeneric": "പ്രീമിയം"
+    "planGeneric": "പ്രീമിയം",
+    "aheadLabel": "ലൈവ് ഫീഡിലുള്ള, സൗജന്യ കാറ്റലോഗിൽ ഇനിയും ഇല്ലാത്ത പുതിയ മോഡലുകൾ",
+    "ownKeys": "അഭ്യർത്ഥനകൾ ഇപ്പോഴും നിങ്ങളുടെ സ്വന്തം ദാതാവിന്റെ കീകളും ദാതാക്കളുടെ സൗജന്യ പരിധികളും ഉപയോഗിക്കുന്നു."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "എന്തോ കുഴപ്പം സംഭവിച്ചു",
@@ -1334,7 +1353,9 @@
       "intro": "ജനറേറ്റ് ചെയ്ത, ബാക്കപ്പ്-സുരക്ഷിത കോൺഫിഗറേഷനോടെ കോഡിംഗ് ടൂളുകൾ ഒരു സൗജന്യ-മോഡൽ ഗേറ്റ്‌വേയിലേക്ക് ബന്ധിപ്പിക്കുക.",
       "all": "ഏജൻ്റുകൾ",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT ഡെസ്ക്ടോപ്പ് ആപ്പും ഇതേ ക്രമീകരണങ്ങളാണ് ഉപയോഗിക്കുന്നത്, അതിനാൽ അതും FreeLLMAPI-ലേക്ക് മാറും. ഇത് ഇവിടെ എപ്പോൾ വേണമെങ്കിലും പഴയപടിയാക്കാം.",
+      "undone": "നിങ്ങളുടെ മുൻ ക്രമീകരണങ്ങൾ തിരിച്ചെത്തി. {name}, ChatGPT ഡെസ്ക്ടോപ്പ് ആപ്പ് എന്നിവ തുറന്നിട്ടുണ്ടെങ്കിൽ പുനരാരംഭിക്കുക."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "പ്രവർത്തിക്കുന്ന കീകൾ: {healthy}/{total}"
   },
   "decision": {
     "tab": "തീരുമാനം",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "{time} വരെ നിർത്തി",
     "keyPaused": "സൗജന്യ പരിധി കാരണം നിർത്തി",
     "groupPaused": "{count} നിർത്തി"
+  },
+  "agentLink": {
+    "title": "ഒരു ഏജന്റിനെ ബന്ധിപ്പിക്കുക",
+    "body": "ഈ കമ്പ്യൂട്ടറിലെ {client} നിങ്ങളുടെ FreeLLMAPI റൂട്ടർ ഉപയോഗിക്കാൻ ആഗ്രഹിക്കുന്നു.",
+    "code": "നിങ്ങളുടെ ഏജന്റ് ഇതേ കോഡ് കാണിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക:",
+    "access": "അംഗീകരിച്ചാൽ അതിന് നിങ്ങളുടെ ഏകീകൃത API കീ ലഭിക്കുകയും MCP സെർവർ ഓണാകുകയും ചെയ്യും. നിങ്ങളുടെ ദാതാക്കളുടെ കീകൾ അതിന് കാണാനാവില്ല.",
+    "approve": "അംഗീകരിക്കുക",
+    "deny": "നിരസിക്കുക",
+    "approved": "ബന്ധിപ്പിച്ചു. തുടരാൻ നിങ്ങളുടെ ഏജന്റിലേക്ക് മടങ്ങുക.",
+    "denied": "അഭ്യർത്ഥന നിരസിച്ചു. ഒന്നും പങ്കിട്ടിട്ടില്ല.",
+    "expired": "ഈ അഭ്യർത്ഥന കാലഹരണപ്പെട്ടു അല്ലെങ്കിൽ ഇതിനകം ഉപയോഗിച്ചു. വീണ്ടും ബന്ധിപ്പിക്കാൻ നിങ്ങളുടെ ഏജന്റിനോട് പറയുക."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

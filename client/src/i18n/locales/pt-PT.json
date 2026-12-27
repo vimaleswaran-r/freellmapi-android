@@ -104,7 +104,8 @@
     "failures": "Falhas",
     "dismiss": "Arquivamento",
     "undo": "Anular",
-    "status": "Estado"
+    "status": "Estado",
+    "add": "Adicionar"
   },
   "settings": {
     "title": "Definições",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "As aplicações que carregam a lista de modelos, como o Open WebUI, veem apenas os modelos que podem aceitar um pedido agora. Um modelo volta a aparecer assim que puder. Uma aplicação pode continuar a pedir a lista completa.",
     "keepPartialAnswers": "Manter respostas parciais",
     "keepPartialAnswersHelp": "Se um fornecedor falhar durante uma resposta de chat em streaming, esta termina com o texto recebido, sem erro. Só para /v1/chat/completions.",
-    "updateNowSlow": "Está a demorar mais do que o normal. A página recarrega quando terminar."
+    "updateNowSlow": "Está a demorar mais do que o normal. A página recarrega quando terminar.",
+    "providerModels": "Listar separadamente os modelos de cada fornecedor",
+    "providerModelsHelp": "As aplicações que carregam a lista de modelos, como o Open WebUI, também veem nomes como groq:llama-3.3-70b. Escolha um para usar apenas esse fornecedor. Os nomes normais continuam na lista."
   },
   "models": {
     "title": "Modelos",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Máximo de pedidos em curso por chave",
+    "maxConcurrencyPerKeyHint": "Quantos pedidos uma chave pode tratar ao mesmo tempo. Se a chave estiver ocupada, responde outro modelo livre. Se nenhum estiver livre, o pedido espera até 30 segundos.",
+    "maxConcurrencyPerKeyDefault": "Predefinida",
+    "maxConcurrencyPerKeyUnlimited": "Ilimitado",
+    "maxConcurrencyPerKeyAdd": "Limitar um fornecedor"
   },
   "penaltyInspector": {
     "title": "Pressão do router",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Repor todos",
     "proxyInherited": "Em uso a partir de {source}. Deixe o campo vazio para o manter.",
     "proxyFromEnvLocked": "{source} está definido no servidor e tem prioridade sobre este campo.",
+    "anthropicRefuse": "Recusar nomes Claude sem modelo",
+    "anthropicRefuseHint": "Quando uma família acima está em Auto, devolve um erro em vez da resposta de outro modelo.",
+    "allowedWebsitesTitle": "Sites permitidos",
+    "allowedWebsitesDesc": "Estes sites podem chamar este servidor a partir do navegador. Continuam a precisar da sua chave de API.",
+    "requestLimitTitle": "Limite de pedidos",
+    "requestLimitDesc": "Pedidos por minuto de um endereço IP. 0 significa sem limite.",
+    "dailyRequestCapLabel": "Limite diário de pedidos",
+    "dailyTokenCapLabel": "Limite diário de tokens",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Ativar...",
     "keyHint": "A sua chave está no email de compra e na página pós-checkout. Perdeste a cabeça?",
     "recoverKey": "Recupere-o no site",
-    "upsellTitle": "Vai ao vivo por 19 dólares por ano",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ por ano",
     "upsellDescription": "Novos modelos gratuitos no momento em que existem, em vez de 30 dias depois. Uma chave, cada dispositivo. Cancele a qualquer momento; O router fica livre para sempre.",
     "goPremium": "Go Premium",
     "bundled": "agrupados",
-    "planGeneric": "Premium"
+    "planGeneric": "Premium",
+    "aheadLabel": "Modelos novos na transmissão em direto que ainda não estão no catálogo gratuito",
+    "ownKeys": "Os pedidos continuam a usar as suas próprias chaves de fornecedor e os limites gratuitos dos fornecedores."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Algo correu mal",
@@ -1334,7 +1353,9 @@
       "intro": "Ligue ferramentas de programação a um único gateway de modelos gratuitos com configuração gerada e segura para cópias de segurança.",
       "all": "Agentes",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "A aplicação de secretária do ChatGPT usa estas mesmas definições, por isso também muda para o FreeLLMAPI. Pode anular aqui a qualquer momento.",
+      "undone": "As suas definições anteriores foram repostas. Reinicie o {name} e a aplicação de secretária do ChatGPT se estiverem abertos."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Chaves válidas: {healthy}/{total}"
   },
   "decision": {
     "tab": "Decisão",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Em pausa até às {time}",
     "keyPaused": "Em pausa por limites gratuitos",
     "groupPaused": "{count} em pausa"
+  },
+  "agentLink": {
+    "title": "Ligar um agente",
+    "body": "{client}, neste computador, quer usar o seu router FreeLLMAPI.",
+    "code": "Confirme que o seu agente mostra o mesmo código:",
+    "access": "Ao aprovar, recebe a sua chave de API unificada e o servidor MCP é ativado. Não consegue ver as suas chaves de fornecedores.",
+    "approve": "Aprovar",
+    "deny": "Recusar",
+    "approved": "Ligado. Volte ao seu agente para continuar.",
+    "denied": "Pedido recusado. Nada foi partilhado.",
+    "expired": "Este pedido expirou ou já foi usado. Peça ao seu agente para se ligar novamente."
+  },
+  "tiers": {
+    "title": "Níveis de prioridade",
+    "description": "Ordem rigorosa opcional para grupos de modelos nesta cadeia. Sem níveis, o encaminhamento funciona como até agora.",
+    "count": "{count} níveis",
+    "add": "Adicionar nível",
+    "defaultName": "Nível {n}",
+    "namePlaceholder": "Nome do nível",
+    "nameRequired": "Cada nível precisa de um nome.",
+    "untieredHint": "Depois dos níveis: {count} outros modelos, ordenados pela estratégia de encaminhamento.",
+    "delete": "Eliminar nível",
+    "saveFailed": "Não foi possível guardar os níveis.",
+    "loadFailed": "Não foi possível carregar os níveis."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

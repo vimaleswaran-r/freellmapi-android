@@ -4,7 +4,7 @@
     "playground": "Ihrisko",
     "keys": "Kľúče",
     "analytics": "Analytika",
-    "premium": "Prémiové",
+    "premium": "Premium",
     "upgrade": "Modernizácia",
     "settings": "Nastavenia",
     "signOut": "Odhlásiť sa",
@@ -104,7 +104,8 @@
     "failures": "Neúspechy",
     "dismiss": "Prepustiť",
     "undo": "Undo",
-    "status": "Stav"
+    "status": "Stav",
+    "add": "Pridať"
   },
   "settings": {
     "title": "Nastavenia",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Aplikácie, ktoré načítavajú zoznam modelov, napríklad Open WebUI, uvidia len modely, ktoré práve teraz môžu prijať požiadavku. Model sa znova zobrazí, hneď ako to bude možné. Aplikácia si stále môže vyžiadať celý zoznam.",
     "keepPartialAnswers": "Ponechať čiastočné odpovede",
     "keepPartialAnswersHelp": "Keď poskytovateľ zlyhá počas streamovanej odpovede chatu, skončí doterajším textom namiesto chyby. Len pre /v1/chat/completions.",
-    "updateNowSlow": "Trvá to dlhšie ako zvyčajne. Stránka sa po dokončení znova načíta."
+    "updateNowSlow": "Trvá to dlhšie ako zvyčajne. Stránka sa po dokončení znova načíta.",
+    "providerModels": "Zobrazovať modely každého poskytovateľa osobitne",
+    "providerModelsHelp": "Aplikácie, ktoré načítavajú zoznam modelov, napríklad Open WebUI, uvidia aj názvy ako groq:llama-3.3-70b. Vyberte taký názov, ak chcete používať iba tohto poskytovateľa. Bežné názvy v zozname zostanú."
   },
   "models": {
     "title": "Modely",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Max. súbežných požiadaviek na kľúč",
+    "maxConcurrencyPerKeyHint": "Koľko požiadaviek môže jeden kľúč spracúvať súčasne. Keď je kľúč obsadený, odpovie iný voľný model. Ak žiadny nie je voľný, požiadavka čaká až 30 sekúnd.",
+    "maxConcurrencyPerKeyDefault": "Predvolené",
+    "maxConcurrencyPerKeyUnlimited": "Neobmedzene",
+    "maxConcurrencyPerKeyAdd": "Obmedziť jedného poskytovateľa"
   },
   "penaltyInspector": {
     "title": "Tlak frézky",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Obnoviť všetky",
     "proxyInherited": "Používa sa z {source}. Pole nechajte prázdne, aby zostal.",
     "proxyFromEnvLocked": "{source} je nastavený na serveri a má prednosť pred týmto poľom.",
+    "anthropicRefuse": "Odmietať názvy Claude bez modelu",
+    "anthropicRefuseHint": "Keď je rodina vyššie nastavená na Auto, vráti chybu namiesto odpovede iného modelu.",
+    "allowedWebsitesTitle": "Povolené weby",
+    "allowedWebsitesDesc": "Tieto weby môžu volať tento server z prehliadača. Stále potrebujú váš kľúč API.",
+    "requestLimitTitle": "Limit požiadaviek",
+    "requestLimitDesc": "Počet požiadaviek za minútu z jednej IP adresy. 0 znamená bez limitu.",
+    "dailyRequestCapLabel": "Denný limit požiadaviek",
+    "dailyTokenCapLabel": "Denný limit tokenov",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1160,7 +1176,7 @@
     "removeMember": "Odstrániť"
   },
   "premium": {
-    "title": "Prémiové",
+    "title": "Premium",
     "description": "Živý katalóg modelov, na každom zariadení.",
     "loading": "Načítavam...",
     "checkForUpdates": "Sledujte aktualizácie",
@@ -1173,8 +1189,8 @@
     "snapshotDescription": "Bezplatná úroveň: katalóg sa obnovuje z mesačného snapshotu, ktorý sa automaticky kontroluje dvakrát denne. Premium to prepne na živý prenos, aktualizovaný každé 2-3 dni.",
     "lastSyncProblem": "Problém s poslednou synchronizáciou: {error}",
     "license": "Licencia",
-    "planAnnual": "Prémiový ročenec",
-    "planLifetime": "Životnosť poistného",
+    "planAnnual": "Premium, ročné",
+    "planLifetime": "Premium, doživotné",
     "expired": "Expirácia",
     "inactive": "Neaktívny",
     "lifetimeNote": "Doživotný vodičský preukaz: nikdy nevyprší.",
@@ -1191,11 +1207,13 @@
     "activating": "Aktivujem...",
     "keyHint": "Váš kľúč je v nákupnom e-maile a na stránke po odbavení. Stratil si to?",
     "recoverKey": "Obnovte ho na webovej stránke",
-    "upsellTitle": "Choď naživo za 19 dolárov ročne",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ ročne",
     "upsellDescription": "Nové bezplatné modely hneď, ako vzniknú, namiesto 30 dní neskôr. Jeden kľúč, každé zariadenie. Zrušiť kedykoľvek; Router zostáva voľný navždy.",
     "goPremium": "Go Premium",
     "bundled": "Zviazané",
-    "planGeneric": "Prémiové"
+    "planGeneric": "Premium",
+    "aheadLabel": "Nové modely v živom kanáli, ktoré ešte nie sú v bezplatnom katalógu",
+    "ownKeys": "Požiadavky stále používajú vaše vlastné kľúče poskytovateľov a ich bezplatné limity."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Niečo sa pokazilo",
@@ -1334,7 +1353,9 @@
       "intro": "Pripojte kódovacie nástroje k jednej bráne bezplatných modelov s generovanou konfiguráciou bezpečnou pre zálohy.",
       "all": "Agenti",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "Desktopová aplikácia ChatGPT používa rovnaké nastavenia, takže tiež prejde na FreeLLMAPI. Tu to môžete kedykoľvek vrátiť späť.",
+      "undone": "Vaše predchádzajúce nastavenia sú späť. Ak sú {name} a desktopová aplikácia ChatGPT otvorené, reštartujte ich."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Funkčné kľúče: {healthy}/{total}"
   },
   "decision": {
     "tab": "Rozhodnutie",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Pozastavené do {time}",
     "keyPaused": "Pozastavené pre limity",
     "groupPaused": "{count} pozastavené"
+  },
+  "agentLink": {
+    "title": "Pripojiť agenta",
+    "body": "{client} na tomto počítači chce používať váš router FreeLLMAPI.",
+    "code": "Skontrolujte, či váš agent zobrazuje rovnaký kód:",
+    "access": "Schválením získa váš jednotný kľúč API a zapne sa server MCP. Kľúče poskytovateľov neuvidí.",
+    "approve": "Schváliť",
+    "deny": "Zamietnuť",
+    "approved": "Pripojené. Pokračujte späť vo svojom agentovi.",
+    "denied": "Žiadosť bola zamietnutá. Nič nebolo zdieľané.",
+    "expired": "Táto žiadosť vypršala alebo už bola použitá. Požiadajte agenta, aby sa pripojil znova."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

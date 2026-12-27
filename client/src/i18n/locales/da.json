@@ -104,7 +104,8 @@
     "failures": "Fejl",
     "dismiss": "Afvist",
     "undo": "Undo",
-    "status": "Status"
+    "status": "Status",
+    "add": "Tilføj"
   },
   "settings": {
     "title": "Indstillinger",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Apps, der henter modellisten, f.eks. Open WebUI, ser kun modeller, der kan tage imod en forespørgsel lige nu. En model vises igen, så snart den kan. En app kan stadig bede om hele listen.",
     "keepPartialAnswers": "Behold delvise svar",
     "keepPartialAnswersHelp": "Hvis en udbyder fejler under et streamet chatsvar, slutter det med teksten indtil nu i stedet for en fejl. Kun for /v1/chat/completions.",
-    "updateNowSlow": "Det tager længere tid end normalt. Siden genindlæses, når det er færdigt."
+    "updateNowSlow": "Det tager længere tid end normalt. Siden genindlæses, når det er færdigt.",
+    "providerModels": "Vis hver udbyders modeller separat",
+    "providerModelsHelp": "Apps, der henter modellisten, f.eks. Open WebUI, ser også navne som groq:llama-3.3-70b. Vælg et for kun at bruge den udbyder. De almindelige navne bliver på listen."
   },
   "models": {
     "title": "Modeller",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Højst samtidige anmodninger pr. nøgle",
+    "maxConcurrencyPerKeyHint": "Hvor mange anmodninger én nøgle må køre samtidig. Er nøglen optaget, svarer en anden ledig model. Er ingen ledig, venter anmodningen i op til 30 sekunder.",
+    "maxConcurrencyPerKeyDefault": "Standard",
+    "maxConcurrencyPerKeyUnlimited": "Ubegrænset",
+    "maxConcurrencyPerKeyAdd": "Begræns én udbyder"
   },
   "penaltyInspector": {
     "title": "Fræsertryk",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Nulstil alle",
     "proxyInherited": "I brug fra {source}. Lad feltet være tomt for at beholde den.",
     "proxyFromEnvLocked": "{source} er sat på serveren og går forud for dette felt.",
+    "anthropicRefuse": "Afvis Claude-navne uden model",
+    "anthropicRefuseHint": "Når en familie ovenfor står på Auto, returneres en fejl i stedet for et svar fra en anden model.",
+    "allowedWebsitesTitle": "Tilladte websteder",
+    "allowedWebsitesDesc": "Disse websteder kan kalde serveren fra en browser. De skal stadig bruge din API-nøgle.",
+    "requestLimitTitle": "Grænse for anmodninger",
+    "requestLimitDesc": "Anmodninger pr. minut fra én IP-adresse. 0 betyder ingen grænse.",
+    "dailyRequestCapLabel": "Daglig grænse for anmodninger",
+    "dailyTokenCapLabel": "Daglig grænse for tokens",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Aktiverer...",
     "keyHint": "Din nøgle er i din købsmail og på post-checkout-siden. Mistet den?",
     "recoverKey": "Genopret den på hjemmesiden",
-    "upsellTitle": "Gå live for 19 dollars om året",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ om året",
     "upsellDescription": "Nye gratis modeller i det øjeblik, de eksisterer, i stedet for 30 dage senere. Én nøgle, hver enhed. Annuller når som helst; Routeren forbliver fri for evigt.",
     "goPremium": "Vælg Premium",
     "bundled": "bundtet",
-    "planGeneric": "Premium"
+    "planGeneric": "Premium",
+    "aheadLabel": "Nye modeller i live-feedet, som endnu ikke er i det gratis katalog",
+    "ownKeys": "Forespørgsler bruger stadig dine egne udbydernøgler og udbydernes gratis grænser."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Noget gik galt",
@@ -1334,7 +1353,9 @@
       "intro": "Forbind kodningsværktøjer til én gateway for gratis modeller med genereret, backup-sikker konfiguration.",
       "all": "Agenter",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT-skrivebordsappen bruger de samme indstillinger, så den skifter også til FreeLLMAPI. Du kan altid fortryde det her.",
+      "undone": "Dine tidligere indstillinger er tilbage. Genstart {name} og ChatGPT-skrivebordsappen, hvis de er åbne."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Fungerende nøgler: {healthy}/{total}"
   },
   "decision": {
     "tab": "Beslutning",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "På pause til {time}",
     "keyPaused": "På pause af gratisgrænser",
     "groupPaused": "{count} på pause"
+  },
+  "agentLink": {
+    "title": "Forbind en agent",
+    "body": "{client} på denne computer vil bruge din FreeLLMAPI-router.",
+    "code": "Kontrollér, at din agent viser den samme kode:",
+    "access": "Hvis du godkender, får den din samlede API-nøgle, og MCP-serveren slås til. Den kan ikke se dine udbydernøgler.",
+    "approve": "Godkend",
+    "deny": "Afvis",
+    "approved": "Forbundet. Gå tilbage til din agent for at fortsætte.",
+    "denied": "Anmodningen blev afvist. Intet blev delt.",
+    "expired": "Denne anmodning er udløbet eller allerede brugt. Bed din agent om at forbinde igen."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

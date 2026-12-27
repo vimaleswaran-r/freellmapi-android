@@ -104,7 +104,8 @@
     "failures": "Uğursuzluqlar",
     "dismiss": "Rədd et",
     "undo": "Undo",
-    "status": "Status"
+    "status": "Status",
+    "add": "Əlavə et"
   },
   "settings": {
     "title": "Parametrlər",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Model siyahısını yükləyən tətbiqlər, məsələn Open WebUI, yalnız hazırda sorğu qəbul edə bilən modelləri görür. Model hazır olan kimi yenidən görünür. Tətbiq yenə də tam siyahını istəyə bilər.",
     "keepPartialAnswers": "Yarımçıq cavabları saxla",
     "keepPartialAnswersHelp": "Təchizatçı axınla gələn söhbət cavabı zamanı uğursuz olarsa, cavab xəta əvəzinə o ana qədərki mətnlə bitir. Yalnız /v1/chat/completions üçün.",
-    "updateNowSlow": "Həmişəkindən uzun çəkir. Bitəndə səhifə yenidən yüklənəcək."
+    "updateNowSlow": "Həmişəkindən uzun çəkir. Bitəndə səhifə yenidən yüklənəcək.",
+    "providerModels": "Hər provayderin modellərini ayrıca göstər",
+    "providerModelsHelp": "Model siyahısını yükləyən tətbiqlər, məsələn Open WebUI, groq:llama-3.3-70b kimi adları da görür. Yalnız həmin provayderdən istifadə etmək üçün belə bir ad seçin. Adi adlar siyahıda qalır."
   },
   "models": {
     "title": "Modellər",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Açar başına eyni anda maksimum sorğu",
+    "maxConcurrencyPerKeyHint": "Bir açarın eyni anda icra edə biləcəyi sorğuların sayı. Açar məşğuldursa, başqa boş model cavab verir. Boş model yoxdursa, sorğu 30 saniyəyə qədər gözləyir.",
+    "maxConcurrencyPerKeyDefault": "Standart",
+    "maxConcurrencyPerKeyUnlimited": "Limitsiz",
+    "maxConcurrencyPerKeyAdd": "Bir provayderi məhdudlaşdır"
   },
   "penaltyInspector": {
     "title": "Router təzyiqi",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Hamısını sıfırla",
     "proxyInherited": "{source} vasitəsilə istifadə olunur. Saxlamaq üçün sahəni boş buraxın.",
     "proxyFromEnvLocked": "{source} serverdə təyin edilib və bu sahədən üstündür.",
+    "anthropicRefuse": "Modeli olmayan Claude adlarını rədd et",
+    "anthropicRefuseHint": "Yuxarıdakı ailə Avto olduqda başqa modelin cavabı əvəzinə xəta qaytarır.",
+    "allowedWebsitesTitle": "İcazə verilən saytlar",
+    "allowedWebsitesDesc": "Bu saytlar serverə brauzerdən müraciət edə bilər. Onlara yenə də API açarınız lazımdır.",
+    "requestLimitTitle": "Sorğu limiti",
+    "requestLimitDesc": "Bir IP ünvanından dəqiqədə sorğu sayı. 0 limit yoxdur deməkdir.",
+    "dailyRequestCapLabel": "Gündəlik sorğu limiti",
+    "dailyTokenCapLabel": "Gündəlik token limiti",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Aktivləşdirirəm...",
     "keyHint": "Açarınız alış e-poçtunda və ödənişdən sonrakı səhifədədir. İtirdin?",
     "recoverKey": "Saytda bərpa edin",
-    "upsellTitle": "İldə 19 dollara yaşa",
+    "upsellTitle": "FreeLLMAPI Premium: ildə 19 $",
     "upsellDescription": "Yeni pulsuz modellər mövcud olduğu anda, 30 gün sonra yox. Bir açar, hər cihaz. İstənilən vaxt ləğv edə bilərsiniz; Router həmişə boş qalır.",
     "goPremium": "Go Premium",
     "bundled": "paketlənmiş",
-    "planGeneric": "Premium"
+    "planGeneric": "Premium",
+    "aheadLabel": "Canlı yayımda olan, pulsuz kataloqda hələ olmayan yeni modellər",
+    "ownKeys": "Sorğular yenə öz provayder açarlarınızı və provayderlərin pulsuz limitlərini istifadə edir."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Nəsə səhv getdi",
@@ -1334,7 +1353,9 @@
       "intro": "Kodlaşdırma alətlərini generasiya olunmuş, ehtiyat nüsxə üçün təhlükəsiz konfiqurasiya ilə vahid pulsuz model şlüzünə qoşun.",
       "all": "Agentlər",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT masaüstü tətbiqi də eyni ayarlardan istifadə edir, ona görə o da FreeLLMAPI-yə keçir. Bunu istədiyiniz vaxt burada geri ala bilərsiniz.",
+      "undone": "Əvvəlki ayarlarınız qayıtdı. Açıqdırsa, {name} və ChatGPT masaüstü tətbiqini yenidən başladın."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "İşlək açarlar: {healthy}/{total}"
   },
   "decision": {
     "tab": "Qərar",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "{time} tarixinədək fasilədə",
     "keyPaused": "Pulsuz limitə görə fasilədə",
     "groupPaused": "{count} fasilədə"
+  },
+  "agentLink": {
+    "title": "Agent qoşun",
+    "body": "Bu kompüterdəki {client} FreeLLMAPI routerinizdən istifadə etmək istəyir.",
+    "code": "Agentinizin eyni kodu göstərdiyini yoxlayın:",
+    "access": "Təsdiq ona vahid API açarınızı verir və MCP serverini yandırır. O, provayder açarlarınızı görə bilmir.",
+    "approve": "Təsdiqlə",
+    "deny": "Rədd et",
+    "approved": "Qoşuldu. Davam etmək üçün agentinizə qayıdın.",
+    "denied": "Sorğu rədd edildi. Heç nə paylaşılmadı.",
+    "expired": "Bu sorğunun vaxtı bitib və ya artıq istifadə olunub. Agentinizdən yenidən qoşulmasını istəyin."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

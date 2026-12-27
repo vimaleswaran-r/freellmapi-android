@@ -4,7 +4,7 @@
     "playground": "កន្លែងលេងក្មេង",
     "keys": "សោ",
     "analytics": "វិភាគ",
-    "premium": "ព្រីមៀម",
+    "premium": "Premium",
     "upgrade": "ធ្វើឱ្យប្រសើរឡើង",
     "settings": "ការកំណត់",
     "signOut": "ចេញពីប្រព័ន្ធ",
@@ -104,7 +104,8 @@
     "failures": "ការបរាជ័យ",
     "dismiss": "បណ្តេញចេញ",
     "undo": "Undo",
-    "status": "ស្ថានភាព"
+    "status": "ស្ថានភាព",
+    "add": "បន្ថែម"
   },
   "settings": {
     "title": "ការកំណត់",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "កម្មវិធីដែលផ្ទុកបញ្ជីម៉ូដែល ដូចជា Open WebUI នឹងឃើញតែម៉ូដែលដែលអាចទទួលសំណើបានឥឡូវនេះ។ ម៉ូដែលនឹងបង្ហាញម្ដងទៀតភ្លាមៗពេលវាអាចធ្វើបាន។ កម្មវិធីនៅតែអាចស្នើសុំបញ្ជីពេញលេញបាន។",
     "keepPartialAnswers": "រក្សាចម្លើយមិនពេញលេញ",
     "keepPartialAnswersHelp": "ប្រសិនបើអ្នកផ្តល់សេវាបរាជ័យពេលកំពុងផ្សាយចម្លើយជជែក ចម្លើយនឹងបញ្ចប់ដោយអត្ថបទដែលបានទទួលរួច ជំនួសឱ្យកំហុស។ សម្រាប់តែ /v1/chat/completions ប៉ុណ្ណោះ។",
-    "updateNowSlow": "ចំណាយពេលយូរជាងធម្មតា។ ទំព័រនឹងផ្ទុកឡើងវិញពេលរួចរាល់។"
+    "updateNowSlow": "ចំណាយពេលយូរជាងធម្មតា។ ទំព័រនឹងផ្ទុកឡើងវិញពេលរួចរាល់។",
+    "providerModels": "បង្ហាញម៉ូដែលរបស់អ្នកផ្តល់សេវានីមួយៗដោយឡែក",
+    "providerModelsHelp": "កម្មវិធីដែលផ្ទុកបញ្ជីម៉ូដែល ដូចជា Open WebUI ក៏ឃើញឈ្មោះដូចជា groq:llama-3.3-70b ដែរ។ ជ្រើសឈ្មោះបែបនេះ ដើម្បីប្រើតែអ្នកផ្តល់សេវានោះ។ ឈ្មោះធម្មតានៅតែមានក្នុងបញ្ជី។"
   },
   "models": {
     "title": "ម៉ូដែល",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "សំណើអតិបរមាក្នុងពេលតែមួយក្នុងមួយសោ",
+    "maxConcurrencyPerKeyHint": "ចំនួនសំណើដែលសោមួយអាចដំណើរការក្នុងពេលតែមួយ។ ពេលសោកំពុងរវល់ ម៉ូដែលទំនេរផ្សេងទៀតនឹងឆ្លើយ។ បើគ្មានម៉ូដែលទំនេរទេ សំណើនឹងរង់ចាំរហូតដល់ 30 វិនាទី។",
+    "maxConcurrencyPerKeyDefault": "លំនាំដើម",
+    "maxConcurrencyPerKeyUnlimited": "គ្មានដែនកំណត់",
+    "maxConcurrencyPerKeyAdd": "កំណត់អ្នកផ្តល់សេវាមួយ"
   },
   "penaltyInspector": {
     "title": "សំពាធរ៉ោទ័រ",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "កំណត់ទាំងអស់ឡើងវិញ",
     "proxyInherited": "កំពុងប្រើពី {source}។ ទុកវាលឱ្យទទេ ដើម្បីរក្សាវា។",
     "proxyFromEnvLocked": "{source} ត្រូវបានកំណត់នៅលើម៉ាស៊ីនមេ ហើយមានអាទិភាពលើវាលនេះ។",
+    "anthropicRefuse": "បដិសេធឈ្មោះ Claude ដែលគ្មានម៉ូដែល",
+    "anthropicRefuseHint": "នៅពេលគ្រួសារខាងលើកំណត់ជាស្វ័យប្រវត្តិ ត្រឡប់កំហុសជំនួសឱ្យចម្លើយពីម៉ូដែលផ្សេង។",
+    "allowedWebsitesTitle": "គេហទំព័រដែលអនុញ្ញាត",
+    "allowedWebsitesDesc": "គេហទំព័រទាំងនេះអាចហៅម៉ាស៊ីនមេនេះពីកម្មវិធីរុករក។ ពួកវានៅតែត្រូវការសោ API របស់អ្នក។",
+    "requestLimitTitle": "ដែនកំណត់សំណើ",
+    "requestLimitDesc": "ចំនួនសំណើក្នុងមួយនាទីពីអាសយដ្ឋាន IP មួយ។ 0 មានន័យថាគ្មានដែនកំណត់។",
+    "dailyRequestCapLabel": "ដែនកំណត់ស្នើសុំប្រចាំថ្ងៃ",
+    "dailyTokenCapLabel": "ដែនកំណត់តូខិនប្រចាំថ្ងៃ",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1160,7 +1176,7 @@
     "removeMember": "ដកចេញ"
   },
   "premium": {
-    "title": "ព្រីមៀម",
+    "title": "Premium",
     "description": "កាតាឡុកម៉ូដែលបន្តផ្ទាល់ នៅលើឧបករណ៍គ្រប់ប្រភេទ។",
     "loading": "កំពុងផ្ទុក...",
     "checkForUpdates": "ពិនិត្យមើលការអាប់ដេត",
@@ -1173,8 +1189,8 @@
     "snapshotDescription": "ថ្នាក់ឥតគិតថ្លៃ៖ កាតាឡុកត្រូវបានធ្វើបច្ចុប្បន្នភាពពីរូបភាពប្រចាំខែ ដែលត្រូវបានពិនិត្យដោយស្វ័យប្រវត្តិពីរដងក្នុងមួយថ្ងៃ។ Premium ប្ដូរទៅការផ្សាយបន្តផ្ទាល់ ដែលធ្វើបច្ចុប្បន្នភាពរៀងរាល់ 2-3 ថ្ងៃ។",
     "lastSyncProblem": "បញ្ហាសមកាលកម្មចុងក្រោយ៖ {error}",
     "license": "អាជ្ញាប័ណ្ណ",
-    "planAnnual": "ប្រាក់បង់ប្រចាំឆ្នាំ",
-    "planLifetime": "អាយុកាលពិសេស",
+    "planAnnual": "Premium ប្រចាំឆ្នាំ",
+    "planLifetime": "Premium ពេញមួយជីវិត",
     "expired": "ផុតកំណត់",
     "inactive": "មិនសកម្ម",
     "lifetimeNote": "អាជ្ញាប័ណ្ណជីវិត៖ មិនផុតកំណត់។",
@@ -1191,11 +1207,13 @@
     "activating": "កំពុងបើកដំណើរការ...",
     "keyHint": "កូនសោររបស់អ្នកស្ថិតនៅក្នុងអ៊ីមែលទិញ និងនៅលើទំព័របន្ទាប់ពីបង់ប្រាក់។ បាត់វា?",
     "recoverKey": "ស្ដារឡើងវិញវានៅលើគេហទំព័រ",
-    "upsellTitle": "ចាប់ផ្តើមផ្សាយបន្តផ្ទាល់ក្នុងតម្លៃ $19 ក្នុងមួយឆ្នាំ",
+    "upsellTitle": "FreeLLMAPI Premium: $19 ក្នុងមួយឆ្នាំ",
     "upsellDescription": "ម៉ូដែលឥតគិតថ្លៃថ្មីៗភ្លាមៗនៅពេលវាមានស្រាប់ មិនមែន 30 ថ្ងៃក្រោយទេ។ កូនសោមួយ គ្រប់ឧបករណ៍។ បោះបង់ពេលណាក៏បាន; រ៉ោទ័រនឹងនៅទំនេរជារៀងរហូត។",
-    "goPremium": "ទៅថ្នាក់ពិសេស",
+    "goPremium": "យក Premium",
     "bundled": "បានបញ្ចូលជាកញ្ចប់",
-    "planGeneric": "ព្រីមៀម"
+    "planGeneric": "Premium",
+    "aheadLabel": "ម៉ូដែលថ្មីក្នុងបញ្ជីផ្ទាល់ ដែលមិនទាន់មានក្នុងកាតាឡុកឥតគិតថ្លៃ",
+    "ownKeys": "សំណើនៅតែប្រើសោអ្នកផ្តល់សេវារបស់អ្នកផ្ទាល់ និងដែនកំណត់ឥតគិតថ្លៃរបស់ពួកគេ។"
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "មានអ្វីមួយខុសប្រក្រតី",
@@ -1334,7 +1353,9 @@
       "intro": "ភ្ជាប់ឧបករណ៍សរសេរកូដទៅ gateway ម៉ូដែលឥតគិតថ្លៃតែមួយ ជាមួយការកំណត់រចនាសម្ព័ន្ធដែលបង្កើតដោយស្វ័យប្រវត្តិ និងមានសុវត្ថិភាពសម្រាប់ការបម្រុងទុក។",
       "all": "ភ្នាក់ងារ",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "កម្មវិធី ChatGPT លើកុំព្យូទ័រប្រើការកំណត់ដដែលនេះ ដូច្នេះវាក៏ប្តូរទៅ FreeLLMAPI ដែរ។ អ្នកអាចត្រឡប់វិញនៅទីនេះបានគ្រប់ពេល។",
+      "undone": "ការកំណត់ពីមុនរបស់អ្នកបានត្រឡប់មកវិញ។ សូមចាប់ផ្តើម {name} និងកម្មវិធី ChatGPT លើកុំព្យូទ័រឡើងវិញ ប្រសិនបើវាកំពុងបើក។"
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "សោដែលដំណើរការ៖ {healthy}/{total}"
   },
   "decision": {
     "tab": "ការសម្រេចចិត្ត",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "ផ្អាកដល់ម៉ោង {time}",
     "keyPaused": "ផ្អាកដោយកម្រិតឥតគិតថ្លៃ",
     "groupPaused": "ផ្អាក {count}"
+  },
+  "agentLink": {
+    "title": "ភ្ជាប់ភ្នាក់ងារ",
+    "body": "{client} នៅលើកុំព្យូទ័រនេះចង់ប្រើរ៉ោតទ័រ FreeLLMAPI របស់អ្នក។",
+    "code": "ពិនិត្យថាភ្នាក់ងាររបស់អ្នកបង្ហាញកូដដូចគ្នា៖",
+    "access": "ការអនុម័តផ្តល់ឱ្យវានូវសោ API រួមរបស់អ្នក និងបើកម៉ាស៊ីនមេ MCP។ វាមិនអាចមើលឃើញសោអ្នកផ្តល់សេវារបស់អ្នកទេ។",
+    "approve": "អនុម័ត",
+    "deny": "បដិសេធ",
+    "approved": "បានភ្ជាប់។ ត្រឡប់ទៅភ្នាក់ងាររបស់អ្នកដើម្បីបន្ត។",
+    "denied": "សំណើត្រូវបានបដិសេធ។ គ្មានអ្វីត្រូវបានចែករំលែកទេ។",
+    "expired": "សំណើនេះផុតកំណត់ ឬត្រូវបានប្រើរួចហើយ។ សូមឱ្យភ្នាក់ងាររបស់អ្នកភ្ជាប់ម្តងទៀត។"
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

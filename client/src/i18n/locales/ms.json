@@ -104,7 +104,8 @@
     "failures": "Kegagalan",
     "dismiss": "Bubarkan",
     "undo": "Undo",
-    "status": "Status"
+    "status": "Status",
+    "add": "Tambah"
   },
   "settings": {
     "title": "Tetapan",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Aplikasi yang memuatkan senarai model, seperti Open WebUI, hanya melihat model yang boleh menerima permintaan sekarang. Model akan muncul semula sebaik sahaja boleh. Aplikasi masih boleh meminta senarai penuh.",
     "keepPartialAnswers": "Simpan jawapan separa",
     "keepPartialAnswersHelp": "Jika penyedia gagal semasa balasan sembang distrim, balasan tamat dengan teks setakat ini, bukan ralat. Hanya untuk /v1/chat/completions.",
-    "updateNowSlow": "Mengambil masa lebih lama daripada biasa. Halaman dimuat semula apabila selesai."
+    "updateNowSlow": "Mengambil masa lebih lama daripada biasa. Halaman dimuat semula apabila selesai.",
+    "providerModels": "Senaraikan model setiap penyedia secara berasingan",
+    "providerModelsHelp": "Aplikasi yang memuatkan senarai model, seperti Open WebUI, juga melihat nama seperti groq:llama-3.3-70b. Pilih satu untuk menggunakan penyedia itu sahaja. Nama biasa kekal dalam senarai."
   },
   "models": {
     "title": "Model",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Permintaan serentak maksimum setiap kunci",
+    "maxConcurrencyPerKeyHint": "Bilangan permintaan yang boleh dijalankan oleh satu kunci serentak. Jika kunci sibuk, model lain yang lapang akan menjawab. Jika tiada yang lapang, permintaan menunggu hingga 30 saat.",
+    "maxConcurrencyPerKeyDefault": "Lalai",
+    "maxConcurrencyPerKeyUnlimited": "Tanpa had",
+    "maxConcurrencyPerKeyAdd": "Hadkan satu penyedia"
   },
   "penaltyInspector": {
     "title": "Tekanan penghala",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Set semula semua",
     "proxyInherited": "Digunakan daripada {source}. Biarkan medan kosong untuk mengekalkannya.",
     "proxyFromEnvLocked": "{source} ditetapkan pada pelayan dan mengatasi medan ini.",
+    "anthropicRefuse": "Tolak nama Claude tanpa model",
+    "anthropicRefuseHint": "Apabila keluarga di atas ditetapkan kepada Auto, pulangkan ralat dan bukannya jawapan daripada model lain.",
+    "allowedWebsitesTitle": "Laman web yang dibenarkan",
+    "allowedWebsitesDesc": "Laman web ini boleh memanggil pelayan ini daripada pelayar. Laman itu masih memerlukan kunci API anda.",
+    "requestLimitTitle": "Had permintaan",
+    "requestLimitDesc": "Permintaan seminit daripada satu alamat IP. 0 bermaksud tiada had.",
+    "dailyRequestCapLabel": "Had permintaan harian",
+    "dailyTokenCapLabel": "Had token harian",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Mengaktifkan...",
     "keyHint": "Kunci anda ada dalam emel pembelian dan di halaman selepas pembayaran. Hilang?",
     "recoverKey": "Pulihkan di laman web",
-    "upsellTitle": "Siaran langsung dengan harga $19 setahun",
+    "upsellTitle": "FreeLLMAPI Premium: $19 setahun",
     "upsellDescription": "Model percuma baru sebaik sahaja ia wujud, bukannya 30 hari kemudian. Satu kunci, setiap peranti. Batalkan bila-bila masa; Router kekal kosong selama-lamanya.",
     "goPremium": "Pilih Premium",
     "bundled": "dibundel",
-    "planGeneric": "Premium"
+    "planGeneric": "Premium",
+    "aheadLabel": "Model baharu dalam suapan langsung yang belum ada dalam katalog percuma",
+    "ownKeys": "Permintaan masih menggunakan kunci pembekal anda sendiri dan had percuma pembekal."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Ada sesuatu yang tidak kena",
@@ -1334,7 +1353,9 @@
       "intro": "Sambungkan alat pengekodan kepada satu gateway model percuma dengan konfigurasi terjana yang selamat untuk sandaran.",
       "all": "Ejen",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "Aplikasi desktop ChatGPT menggunakan tetapan yang sama, jadi ia juga beralih ke FreeLLMAPI. Anda boleh buat asal di sini pada bila-bila masa.",
+      "undone": "Tetapan terdahulu anda telah kembali. Mulakan semula {name} dan aplikasi desktop ChatGPT jika terbuka."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Kunci sihat: {healthy}/{total}"
   },
   "decision": {
     "tab": "Keputusan",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Dijeda hingga {time}",
     "keyPaused": "Dijeda kerana had percuma",
     "groupPaused": "{count} dijeda"
+  },
+  "agentLink": {
+    "title": "Sambungkan ejen",
+    "body": "{client} pada komputer ini mahu menggunakan penghala FreeLLMAPI anda.",
+    "code": "Pastikan ejen anda memaparkan kod yang sama:",
+    "access": "Kelulusan memberinya kunci API bersatu anda dan menghidupkan pelayan MCP. Ia tidak dapat melihat kunci penyedia anda.",
+    "approve": "Luluskan",
+    "deny": "Tolak",
+    "approved": "Disambungkan. Kembali ke ejen anda untuk meneruskan.",
+    "denied": "Permintaan ditolak. Tiada apa-apa dikongsi.",
+    "expired": "Permintaan ini telah tamat tempoh atau sudah digunakan. Minta ejen anda menyambung semula."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

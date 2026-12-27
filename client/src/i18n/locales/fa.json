@@ -4,7 +4,7 @@
     "playground": "زمین بازی",
     "keys": "کلیدها",
     "analytics": "تجزیه و تحلیل",
-    "premium": "حق بیمه",
+    "premium": "Premium",
     "upgrade": "ارتقا دهید",
     "settings": "تنظیمات",
     "signOut": "از سیستم خارج شوید",
@@ -104,7 +104,8 @@
     "failures": "شکست ها",
     "dismiss": "رد کردن",
     "undo": "Undo",
-    "status": "وضعیت"
+    "status": "وضعیت",
+    "add": "افزودن"
   },
   "settings": {
     "title": "تنظیمات",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "برنامه‌هایی که فهرست مدل‌ها را بارگیری می‌کنند، مانند Open WebUI، فقط مدل‌هایی را می‌بینند که همین حالا می‌توانند درخواست بپذیرند. هر مدل به محض آماده شدن دوباره نمایش داده می‌شود. برنامه همچنان می‌تواند فهرست کامل را درخواست کند.",
     "keepPartialAnswers": "نگه داشتن پاسخ‌های ناقص",
     "keepPartialAnswersHelp": "اگر یک ارائه‌دهنده در میانه پاسخ جریانی چت از کار بیفتد، پاسخ با متن دریافت‌شده تا آن لحظه تمام می‌شود، نه با خطا. فقط برای /v1/chat/completions.",
-    "updateNowSlow": "بیشتر از معمول طول می‌کشد. پس از پایان، صفحه دوباره بارگیری می‌شود."
+    "updateNowSlow": "بیشتر از معمول طول می‌کشد. پس از پایان، صفحه دوباره بارگیری می‌شود.",
+    "providerModels": "نمایش جداگانه مدل‌های هر ارائه‌دهنده",
+    "providerModelsHelp": "برنامه‌هایی که فهرست مدل‌ها را بارگیری می‌کنند، مانند Open WebUI، نام‌هایی مثل groq:llama-3.3-70b را هم می‌بینند. برای استفاده فقط از همان ارائه‌دهنده، یکی را انتخاب کنید. نام‌های معمولی در فهرست می‌مانند."
   },
   "models": {
     "title": "مدل ها",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "حداکثر درخواست هم‌زمان برای هر کلید",
+    "maxConcurrencyPerKeyHint": "تعداد درخواست‌هایی که یک کلید می‌تواند هم‌زمان اجرا کند. اگر کلید مشغول باشد، مدل آزاد دیگری پاسخ می‌دهد. اگر هیچ مدلی آزاد نباشد، درخواست تا ۳۰ ثانیه منتظر می‌ماند.",
+    "maxConcurrencyPerKeyDefault": "پیش‌فرض",
+    "maxConcurrencyPerKeyUnlimited": "نامحدود",
+    "maxConcurrencyPerKeyAdd": "محدود کردن یک ارائه‌دهنده"
   },
   "penaltyInspector": {
     "title": "فشار روتر",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "بازنشانی همه",
     "proxyInherited": "در حال استفاده از {source}. برای نگه داشتن آن، فیلد را خالی بگذارید.",
     "proxyFromEnvLocked": "{source} روی سرور تنظیم شده و بر این فیلد مقدم است.",
+    "anthropicRefuse": "رد نام‌های Claude بدون مدل",
+    "anthropicRefuseHint": "وقتی خانواده‌ای در بالا روی خودکار است، به‌جای پاسخ مدلی دیگر خطا برگردان.",
+    "allowedWebsitesTitle": "وب‌سایت‌های مجاز",
+    "allowedWebsitesDesc": "این وب‌سایت‌ها می‌توانند از مرورگر این سرور را فراخوانی کنند. همچنان به کلید API شما نیاز دارند.",
+    "requestLimitTitle": "محدودیت درخواست",
+    "requestLimitDesc": "تعداد درخواست در دقیقه از یک نشانی IP. عدد 0 یعنی بدون محدودیت.",
+    "dailyRequestCapLabel": "سقف روزانه درخواست‌ها",
+    "dailyTokenCapLabel": "سقف روزانه توکن‌ها",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1160,7 +1176,7 @@
     "removeMember": "حذف"
   },
   "premium": {
-    "title": "حق بیمه",
+    "title": "Premium",
     "description": "کاتالوگ مدل زنده، در هر دستگاه.",
     "loading": "در حال بارگیری…",
     "checkForUpdates": "به روز رسانی را بررسی کنید",
@@ -1173,8 +1189,8 @@
     "snapshotDescription": "ردیف رایگان: کاتالوگ از یک عکس فوری ماهانه، به طور خودکار دو بار در روز بررسی می شود. Premium این را به فید زنده تغییر می‌دهد که هر ۲ تا ۳ روز یک‌بار به‌روزرسانی می‌شود.",
     "lastSyncProblem": "آخرین مشکل همگام سازی: {error}",
     "license": "مجوز",
-    "planAnnual": "حق بیمه سالانه",
-    "planLifetime": "طول عمر پریمیوم",
+    "planAnnual": "Premium سالانه",
+    "planLifetime": "Premium مادام‌العمر",
     "expired": "منقضی شده است",
     "inactive": "غیر فعال",
     "lifetimeNote": "مجوز مادام العمر: هرگز منقضی نمی شود.",
@@ -1191,11 +1207,13 @@
     "activating": "در حال فعال سازی…",
     "keyHint": "کلید شما در ایمیل خرید و در صفحه پس از تسویه حساب موجود است. گمش کردی؟",
     "recoverKey": "آن را در وب سایت بازیابی کنید",
-    "upsellTitle": "با 19 دلار در سال زندگی کنید",
+    "upsellTitle": "FreeLLMAPI Premium: سالی 19 دلار",
     "upsellDescription": "مدل‌های رایگان جدید در لحظه‌ای که وجود دارند، به جای 30 روز بعد. یک کلید، هر دستگاه. لغو در هر زمان؛ روتر برای همیشه رایگان می ماند.",
     "goPremium": "برو پریمیوم",
     "bundled": "همراه",
-    "planGeneric": "حق بیمه"
+    "planGeneric": "Premium",
+    "aheadLabel": "مدل‌های جدید در فید زنده که هنوز در کاتالوگ رایگان نیستند",
+    "ownKeys": "درخواست‌ها همچنان از کلیدهای ارائه‌دهندهٔ خودتان و سقف‌های رایگان ارائه‌دهندگان استفاده می‌کنند."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "مشکلی پیش آمد",
@@ -1334,7 +1353,9 @@
       "intro": "ابزارهای کدنویسی را با پیکربندی تولیدشده و دارای پشتیبان گیری امن به یک دروازه مدل های رایگان متصل کنید.",
       "all": "عامل ها",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "برنامهٔ دسکتاپ ChatGPT از همین تنظیمات استفاده می‌کند، پس آن هم به FreeLLMAPI می‌رود. هر زمان بخواهید می‌توانید اینجا آن را واگرد کنید.",
+      "undone": "تنظیمات قبلی شما برگشت. اگر {name} و برنامهٔ دسکتاپ ChatGPT باز هستند، دوباره اجرایشان کنید."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "کلیدهای سالم: {healthy}/{total}"
   },
   "decision": {
     "tab": "تصمیم",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "متوقف تا {time}",
     "keyPaused": "متوقف به دلیل محدودیت رایگان",
     "groupPaused": "{count} متوقف"
+  },
+  "agentLink": {
+    "title": "اتصال یک عامل",
+    "body": "{client} روی این رایانه می‌خواهد از مسیریاب FreeLLMAPI شما استفاده کند.",
+    "code": "بررسی کنید که عامل شما همین کد را نشان می‌دهد:",
+    "access": "با تأیید، کلید API یکپارچهٔ شما را دریافت می‌کند و سرور MCP روشن می‌شود. نمی‌تواند کلیدهای ارائه‌دهندگان شما را ببیند.",
+    "approve": "تأیید",
+    "deny": "رد",
+    "approved": "متصل شد. برای ادامه به عامل خود برگردید.",
+    "denied": "درخواست رد شد. چیزی به اشتراک گذاشته نشد.",
+    "expired": "این درخواست منقضی شده یا قبلاً استفاده شده است. از عامل خود بخواهید دوباره متصل شود."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

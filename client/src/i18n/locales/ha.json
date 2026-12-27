@@ -104,7 +104,8 @@
     "failures": "Kasawa",
     "dismiss": "Korar",
     "undo": "Undo",
-    "status": "Matsayi"
+    "status": "Matsayi",
+    "add": "Ƙara"
   },
   "settings": {
     "title": "Saituna",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Manhajojin da ke loda jerin samfura, kamar Open WebUI, za su ga samfuran da za su iya karɓar buƙata a yanzu kawai. Samfuri zai sake bayyana da zarar ya samu dama. Manhaja na iya neman cikakken jerin har yanzu.",
     "keepPartialAnswers": "Ajiye amsoshi marasa cika",
     "keepPartialAnswersHelp": "Idan mai bayarwa ya kasa yayin da ake yaɗa amsar hira, amsar za ta ƙare da rubutun da ya iso maimakon kuskure. Don /v1/chat/completions kawai.",
-    "updateNowSlow": "Yana ɗaukar lokaci fiye da yadda aka saba. Shafin zai sake lodawa idan ya gama."
+    "updateNowSlow": "Yana ɗaukar lokaci fiye da yadda aka saba. Shafin zai sake lodawa idan ya gama.",
+    "providerModels": "Jera samfuran kowane mai bayarwa daban",
+    "providerModelsHelp": "Manhajojin da ke loda jerin samfura, kamar Open WebUI, suna kuma ganin sunaye kamar groq:llama-3.3-70b. Zaɓi ɗaya don amfani da wannan mai bayarwa kaɗai. Sunayen yau da kullum suna nan a jerin."
   },
   "models": {
     "title": "Samfura",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Mafi yawan buƙatu a lokaci guda ga kowane maɓalli",
+    "maxConcurrencyPerKeyHint": "Adadin buƙatun da maɓalli ɗaya zai iya gudanarwa a lokaci guda. Idan maɓallin yana aiki, wani samfuri mai sarari zai amsa. Idan babu mai sarari, buƙatar za ta jira har daƙiƙa 30.",
+    "maxConcurrencyPerKeyDefault": "Tsoho",
+    "maxConcurrencyPerKeyUnlimited": "Ba iyaka ba",
+    "maxConcurrencyPerKeyAdd": "Iyakance mai bayarwa ɗaya"
   },
   "penaltyInspector": {
     "title": "Matsin na'ura mai ba da hanya tsakanin hanyoyin sadarwa",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Sake saita duka",
     "proxyInherited": "Ana amfani da shi daga {source}. Bar filin babu komai don ajiye shi.",
     "proxyFromEnvLocked": "An saita {source} a sabar kuma yana rinjayar wannan filin.",
+    "anthropicRefuse": "Ƙi sunayen Claude marasa samfuri",
+    "anthropicRefuseHint": "Idan iyali na sama yana kan Atomatik, mayar da kuskure maimakon amsa daga wani samfuri.",
+    "allowedWebsitesTitle": "Shafukan da aka yarda",
+    "allowedWebsitesDesc": "Waɗannan shafuka za su iya kiran wannan sabar daga burauza. Har yanzu suna buƙatar maɓallin API ɗinka.",
+    "requestLimitTitle": "Iyakar buƙatu",
+    "requestLimitDesc": "Buƙatu a minti ɗaya daga adireshin IP guda. 0 na nufin babu iyaka.",
+    "dailyRequestCapLabel": "Iyakar buƙatota ta yini",
+    "dailyTokenCapLabel": "Iyakar token ta yini",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Ana kunna…",
     "keyHint": "Makullin ku yana cikin imel ɗin siyan ku da kuma akan shafin bayan-bincike. Bata shi?",
     "recoverKey": "Mai da shi a kan gidan yanar gizon",
-    "upsellTitle": "Yi rayuwa akan $19 a shekara",
+    "upsellTitle": "FreeLLMAPI Premium: $19 a shekara",
     "upsellDescription": "Sabbin samfuran kyauta a lokacin da suke wanzuwa, maimakon kwanaki 30 daga baya. Maɓalli ɗaya, kowace na'ura. Soke kowane lokaci; na'ura mai ba da hanya tsakanin hanyoyin sadarwa zauna free har abada.",
     "goPremium": "Go Premium",
     "bundled": "daure",
-    "planGeneric": "Premium"
+    "planGeneric": "Premium",
+    "aheadLabel": "Sabbin samfura a ciyarwar kai tsaye waɗanda ba su shiga kundin kyauta ba tukuna",
+    "ownKeys": "Buƙatu har yanzu suna amfani da maɓallan masu samarwa naka da iyakokin su na kyauta."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Wani abu ya faru",
@@ -1334,7 +1353,9 @@
       "intro": "Haɗa kayan aikin rubuta kod zuwa gateway ɗaya na samfura kyauta tare da saitin da aka ƙirƙira, mai kiyaye madadin.",
       "all": "Wakilai",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "Manhajar ChatGPT ta kwamfuta tana amfani da waɗannan saitunan, don haka ita ma za ta koma FreeLLMAPI. Kuna iya soke wannan a nan a kowane lokaci.",
+      "undone": "Saitunanku na baya sun dawo. Sake buɗe {name} da manhajar ChatGPT ta kwamfuta idan suna buɗe."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Maɓallai masu aiki: {healthy}/{total}"
   },
   "decision": {
     "tab": "Hukunci",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Dakatarwa har {time}",
     "keyPaused": "An dakatar da iyakar kyauta",
     "groupPaused": "{count} an dakatar"
+  },
+  "agentLink": {
+    "title": "Haɗa wakili",
+    "body": "{client} a wannan kwamfuta yana son amfani da na'urar FreeLLMAPI ɗinka.",
+    "code": "Tabbatar wakilinka yana nuna lamba iri ɗaya:",
+    "access": "Amincewa tana ba shi maɓallin API ɗinka na bai ɗaya kuma tana kunna sabar MCP. Ba zai iya ganin maɓallan masu samarwa ba.",
+    "approve": "Amince",
+    "deny": "Ƙi",
+    "approved": "An haɗa. Koma wurin wakilinka don ci gaba.",
+    "denied": "An ƙi buƙatar. Ba a raba komai ba.",
+    "expired": "Wannan buƙata ta ƙare ko an riga an yi amfani da ita. Ka ce wa wakilinka ya sake haɗawa."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

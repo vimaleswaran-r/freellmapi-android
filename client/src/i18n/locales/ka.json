@@ -104,7 +104,8 @@
     "failures": "წარუმატებლობები",
     "dismiss": "გაუქმება",
     "undo": "Undo",
-    "status": "სტატუსი"
+    "status": "სტატუსი",
+    "add": "დამატება"
   },
   "settings": {
     "title": "პარამეტრები",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "აპები, რომლებიც მოდელების სიას ტვირთავენ, მაგალითად Open WebUI, დაინახავენ მხოლოდ იმ მოდელებს, რომლებსაც ახლა შეუძლიათ მოთხოვნის მიღება. მოდელი ხელახლა გამოჩნდება, როგორც კი შეძლებს. აპს მაინც შეუძლია სრული სიის მოთხოვნა.",
     "keepPartialAnswers": "ნაწილობრივი პასუხების შენახვა",
     "keepPartialAnswersHelp": "თუ მომწოდებელი ჩატის ნაკადური პასუხის დროს შეფერხდება, პასუხი დასრულდება უკვე მიღებული ტექსტით და არა შეცდომით. მხოლოდ /v1/chat/completions-ისთვის.",
-    "updateNowSlow": "ჩვეულებრივზე მეტ ხანს გრძელდება. დასრულებისას გვერდი თავიდან ჩაიტვირთება."
+    "updateNowSlow": "ჩვეულებრივზე მეტ ხანს გრძელდება. დასრულებისას გვერდი თავიდან ჩაიტვირთება.",
+    "providerModels": "თითოეული პროვაიდერის მოდელების ცალკე ჩვენება",
+    "providerModelsHelp": "აპები, რომლებიც მოდელების სიას ტვირთავენ, მაგალითად Open WebUI, ხედავენ ისეთ სახელებსაც, როგორიცაა groq:llama-3.3-70b. აირჩიეთ ასეთი სახელი, რომ მხოლოდ ეს პროვაიდერი გამოიყენოთ. ჩვეულებრივი სახელები სიაში რჩება."
   },
   "models": {
     "title": "მოდელები",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "ერთდროული მოთხოვნების მაქსიმუმი თითო გასაღებზე",
+    "maxConcurrencyPerKeyHint": "რამდენი მოთხოვნის შესრულება შეუძლია ერთ გასაღებს ერთდროულად. თუ გასაღები დაკავებულია, პასუხობს სხვა თავისუფალი მოდელი. თუ თავისუფალი არ არის, მოთხოვნა 30 წამამდე ელოდება.",
+    "maxConcurrencyPerKeyDefault": "ნაგულისხმევი",
+    "maxConcurrencyPerKeyUnlimited": "შეუზღუდავი",
+    "maxConcurrencyPerKeyAdd": "ერთი პროვაიდერის შეზღუდვა"
   },
   "penaltyInspector": {
     "title": "როუტერის წნევა",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "ყველას გადატვირთვა",
     "proxyInherited": "გამოიყენება {source}-დან. შესანარჩუნებლად ველი ცარიელი დატოვეთ.",
     "proxyFromEnvLocked": "{source} სერვერზეა დაყენებული და ამ ველზე უპირატესია.",
+    "anthropicRefuse": "Claude-ის სახელების უარყოფა მოდელის გარეშე",
+    "anthropicRefuseHint": "როცა ზემოთ ოჯახი ავტომატურზეა, სხვა მოდელის პასუხის ნაცვლად შეცდომა ბრუნდება.",
+    "allowedWebsitesTitle": "ნებადართული ვებსაიტები",
+    "allowedWebsitesDesc": "ამ ვებსაიტებს შეუძლიათ სერვერის გამოძახება ბრაუზერიდან. მათ მაინც სჭირდებათ თქვენი API გასაღები.",
+    "requestLimitTitle": "მოთხოვნების ლიმიტი",
+    "requestLimitDesc": "მოთხოვნები წუთში ერთი IP მისამართიდან. 0 ნიშნავს ლიმიტის გარეშე.",
+    "dailyRequestCapLabel": "დღიური მოთხოვნების ლიმიტი",
+    "dailyTokenCapLabel": "დღიური ტოკენების ლიმიტი",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "მიმდინარეობს გააქტიურება…",
     "keyHint": "თქვენი გასაღები არის შესყიდვის ელფოსტაში და შეკვეთის შემდგომ გვერდზე. დაკარგე?",
     "recoverKey": "აღადგინეთ იგი საიტზე",
-    "upsellTitle": "იცხოვრე 19 დოლარად წელიწადში",
+    "upsellTitle": "FreeLLMAPI Premium: წელიწადში 19 $",
     "upsellDescription": "ახალი უფასო მოდელები მათი არსებობის მომენტში, ნაცვლად 30 დღის შემდეგ. ერთი გასაღები, ყველა მოწყობილობა. გააუქმეთ ნებისმიერ დროს; როუტერი სამუდამოდ თავისუფალი რჩება.",
     "goPremium": "გადადით პრემიუმზე",
     "bundled": "შეფუთული",
-    "planGeneric": "პრემიუმი"
+    "planGeneric": "პრემიუმი",
+    "aheadLabel": "ახალი მოდელები ცოცხალ არხში, რომლებიც უფასო კატალოგში ჯერ არ არის",
+    "ownKeys": "მოთხოვნები კვლავ იყენებს თქვენს საკუთარ პროვაიდერის გასაღებებს და პროვაიდერების უფასო ლიმიტებს."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "რაღაც შეფერხდა",
@@ -1334,7 +1353,9 @@
       "intro": "დააკავშირეთ კოდირების ხელსაწყოები ერთ უფასო მოდელების გეითვეისთან გენერირებული, სარეზერვო ასლისთვის უსაფრთხო კონფიგურაციით.",
       "all": "აგენტები",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT-ის დესკტოპის აპი იმავე პარამეტრებს იყენებს, ამიტომ ისიც FreeLLMAPI-ზე გადავა. ამის გაუქმება აქ ნებისმიერ დროს შეგიძლიათ.",
+      "undone": "თქვენი წინა პარამეტრები აღდგა. თუ {name} და ChatGPT-ის დესკტოპის აპი გახსნილია, ხელახლა გაუშვით."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "მოქმედი გასაღებები: {healthy}/{total}"
   },
   "decision": {
     "tab": "გადაწყვეტილება",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "შეჩერებულია {time}-მდე",
     "keyPaused": "შეჩერებულია ლიმიტის გამო",
     "groupPaused": "{count} შეჩერებული"
+  },
+  "agentLink": {
+    "title": "აგენტის დაკავშირება",
+    "body": "{client} ამ კომპიუტერზე ითხოვს თქვენი FreeLLMAPI როუტერის გამოყენებას.",
+    "code": "შეამოწმეთ, რომ თქვენი აგენტი იმავე კოდს აჩვენებს:",
+    "access": "დამტკიცებით ის მიიღებს თქვენს ერთიან API გასაღებს და ჩაირთვება MCP სერვერი. ის ვერ ხედავს თქვენი პროვაიდერების გასაღებებს.",
+    "approve": "დამტკიცება",
+    "deny": "უარყოფა",
+    "approved": "დაკავშირებულია. გასაგრძელებლად დაბრუნდით თქვენს აგენტთან.",
+    "denied": "მოთხოვნა უარყოფილია. არაფერი გაზიარებულა.",
+    "expired": "ამ მოთხოვნას ვადა გაუვიდა ან უკვე გამოყენებულია. სთხოვეთ აგენტს ხელახლა დაკავშირება."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

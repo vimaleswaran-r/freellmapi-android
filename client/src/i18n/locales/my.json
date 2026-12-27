@@ -104,7 +104,8 @@
     "failures": "မအောင်မြင်မှုများ",
     "dismiss": "ပယ်ဖျက်သည်",
     "undo": "Undo",
-    "status": "အခြေအနေ"
+    "status": "အခြေအနေ",
+    "add": "ထည့်ပါ"
   },
   "settings": {
     "title": "ဆက်တင်များ",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Open WebUI ကဲ့သို့ မော်ဒယ်စာရင်းကို ဖွင့်သော အက်ပ်များသည် ယခုချက်ချင်း တောင်းဆိုမှုကို လက်ခံနိုင်သော မော်ဒယ်များကိုသာ မြင်ရမည်။ မော်ဒယ်တစ်ခု အသင့်ဖြစ်သည်နှင့် ပြန်ပေါ်လာမည်။ အက်ပ်သည် စာရင်းအပြည့်အစုံကို ဆက်လက် တောင်းနိုင်သည်။",
     "keepPartialAnswers": "မပြီးဆုံးသော အဖြေများကို ထားရှိရန်",
     "keepPartialAnswersHelp": "စီးဆင်းနေသော ချတ်အဖြေအတွင်း ပံ့ပိုးသူ ပျက်ကွက်ပါက အဖြေသည် အမှားအစား ယခုထိရရှိထားသော စာသားဖြင့် ပြီးဆုံးမည်။ /v1/chat/completions အတွက်သာ။",
-    "updateNowSlow": "ပုံမှန်ထက် ကြာနေပါသည်။ ပြီးသည့်အခါ စာမျက်နှာ ပြန်ဖွင့်ပါမည်။"
+    "updateNowSlow": "ပုံမှန်ထက် ကြာနေပါသည်။ ပြီးသည့်အခါ စာမျက်နှာ ပြန်ဖွင့်ပါမည်။",
+    "providerModels": "ဝန်ဆောင်မှုပေးသူတစ်ခုစီ၏ မော်ဒယ်များကို သီးခြားပြပါ",
+    "providerModelsHelp": "Open WebUI ကဲ့သို့ မော်ဒယ်စာရင်းကို ဖွင့်သော အက်ပ်များသည် groq:llama-3.3-70b ကဲ့သို့ အမည်များကိုလည်း မြင်ရသည်။ ထိုဝန်ဆောင်မှုပေးသူကိုသာ သုံးရန် ထိုအမည်ကို ရွေးပါ။ ပုံမှန်အမည်များသည် စာရင်းတွင် ဆက်ရှိသည်။"
   },
   "models": {
     "title": "မော်ဒယ်များ",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "ကီးတစ်ခုလျှင် တစ်ချိန်တည်း အများဆုံး တောင်းဆိုမှု",
+    "maxConcurrencyPerKeyHint": "ကီးတစ်ခုက တစ်ချိန်တည်းတွင် လုပ်ဆောင်နိုင်သော တောင်းဆိုမှုအရေအတွက်။ ကီးမအားပါက အားနေသော အခြားမော်ဒယ်က ဖြေပါသည်။ မည်သည့်မော်ဒယ်မှ မအားပါက တောင်းဆိုမှုသည် 30 စက္ကန့်အထိ စောင့်ပါသည်။",
+    "maxConcurrencyPerKeyDefault": "မူလ",
+    "maxConcurrencyPerKeyUnlimited": "အကန့်အသတ်မရှိ",
+    "maxConcurrencyPerKeyAdd": "ပံ့ပိုးသူတစ်ခုကို ကန့်သတ်ရန်"
   },
   "penaltyInspector": {
     "title": "ရောတာဖိအား",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "အားလုံး ပြန်သတ်မှတ်ရန်",
     "proxyInherited": "{source} မှ အသုံးပြုနေသည်။ ဆက်ထားရန် အကွက်ကို ဗလာထားပါ။",
     "proxyFromEnvLocked": "{source} ကို ဆာဗာတွင် သတ်မှတ်ထားပြီး ဤအကွက်ထက် ဦးစားပေးသည်။",
+    "anthropicRefuse": "မော်ဒယ်မရှိသော Claude အမည်များကို ငြင်းပယ်ရန်",
+    "anthropicRefuseHint": "အထက်ပါ မိသားစုကို အလိုအလျောက်ဟု ထားလျှင် အခြားမော်ဒယ်၏ အဖြေအစား အမှားကို ပြန်ပေးပါ။",
+    "allowedWebsitesTitle": "ခွင့်ပြုထားသော ဝဘ်ဆိုက်များ",
+    "allowedWebsitesDesc": "ဤဝဘ်ဆိုက်များသည် ဘရောက်ဇာမှ ဤဆာဗာကို ခေါ်နိုင်သည်။ သင့် API ကီးကို လိုအပ်ဆဲဖြစ်သည်။",
+    "requestLimitTitle": "တောင်းဆိုမှု ကန့်သတ်ချက်",
+    "requestLimitDesc": "IP လိပ်စာတစ်ခုမှ တစ်မိနစ်လျှင် တောင်းဆိုမှုအရေအတွက်။ 0 သည် ကန့်သတ်ချက်မရှိဟု ဆိုလိုသည်။",
+    "dailyRequestCapLabel": "နေ့စဉ်တောင်းဆိုမှုအကန့်အသတ်",
+    "dailyTokenCapLabel": "နေ့စဉ်တိုကင်အကန့်အသတ်",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "ဖွင့်လှစ်နေသည်...",
     "keyHint": "သင့်သော့ကို သင့်ဝယ်ယူမှုအီးမေးလ်နှင့် ငွေပေးချေပြီးနောက် စာမျက်နှာတွင် ရှိပါသည်။ ပျောက်သွားပြီလား?",
     "recoverKey": "ဝက်ဘ်ဆိုက်တွင် ပြန်လည်ရယူပါ",
-    "upsellTitle": "တစ်နှစ်ကို $19 ဖြင့် တိုက်ရိုက်ထုတ်လွှင့်ပါ",
+    "upsellTitle": "FreeLLMAPI Premium: တစ်နှစ်လျှင် $19",
     "upsellDescription": "အခမဲ့မော်ဒယ်အသစ်တွေ ရှိလာတဲ့အချိန်မှာပဲ၊ ၃၀ ရက်အကြာမှာမဟုတ်ဘူး။ သော့တစ်လုံး၊ စက်တိုင်း။ မည်သည့်အချိန်မဆို ပယ်ဖျက်နိုင်ပါသည်။ Router က အမြဲတမ်း အခမဲ့နေပါတယ်။",
     "goPremium": "ပရီးမီယံသို့ သွားပါ",
     "bundled": "ထုပ်ပိုးထားသော",
-    "planGeneric": "ပရီးမီယံ"
+    "planGeneric": "ပရီးမီယံ",
+    "aheadLabel": "တိုက်ရိုက်ဖိဒ်တွင် ရှိပြီး အခမဲ့ကတ်တလောက်တွင် မရှိသေးသော မော်ဒယ်အသစ်များ",
+    "ownKeys": "တောင်းဆိုမှုများသည် သင့်ကိုယ်ပိုင် ဝန်ဆောင်မှုပေးသူကီးများနှင့် ၎င်းတို့၏ အခမဲ့ကန့်သတ်ချက်များကို ဆက်လက်အသုံးပြုသည်။"
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "တစ်ခုခုမှားယွင်းသွားတယ်",
@@ -1334,7 +1353,9 @@
       "intro": "ကုဒ်ရေးကိရိယာများကို အလိုအလျောက်ထုတ်ပေးထားပြီး အရန်သိမ်းရန် စိတ်ချရသော configuration ဖြင့် အခမဲ့မော်ဒယ် gateway တစ်ခုတည်းသို့ ချိတ်ဆက်ပါ။",
       "all": "အေးဂျင့်များ",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT ဒက်စ်တော့အက်ပ်သည်လည်း ဤဆက်တင်များကိုပင် သုံးသဖြင့် FreeLLMAPI သို့ ပြောင်းသွားပါမည်။ ဤနေရာတွင် အချိန်မရွေး နောက်ပြန်လုပ်နိုင်သည်။",
+      "undone": "သင့်ယခင်ဆက်တင်များ ပြန်ရောက်ပါပြီ။ {name} နှင့် ChatGPT ဒက်စ်တော့အက်ပ် ဖွင့်ထားပါက ပြန်စတင်ပါ။"
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "အလုပ်လုပ်သော ကီးများ: {healthy}/{total}"
   },
   "decision": {
     "tab": "ဆုံးဖြတ်ချက်",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "{time} အထိ ရပ်ထားသည်",
     "keyPaused": "အခမဲ့ကန့်သတ်ချက်ကြောင့် ရပ်ထားသည်",
     "groupPaused": "{count} ခု ရပ်ထားသည်"
+  },
+  "agentLink": {
+    "title": "အေးဂျင့်တစ်ခု ချိတ်ဆက်ပါ",
+    "body": "ဤကွန်ပျူတာရှိ {client} က သင့် FreeLLMAPI router ကို အသုံးပြုလိုသည်။",
+    "code": "သင့်အေးဂျင့်က တူညီသောကုဒ်ကို ပြနေကြောင်း စစ်ဆေးပါ-",
+    "access": "ခွင့်ပြုပါက သင့်ပေါင်းစည်းထားသော API key ကို ရရှိပြီး MCP ဆာဗာကို ဖွင့်ပေးမည်။ သင့် provider key များကို မမြင်နိုင်ပါ။",
+    "approve": "ခွင့်ပြုမည်",
+    "deny": "ငြင်းပယ်မည်",
+    "approved": "ချိတ်ဆက်ပြီးပါပြီ။ ဆက်လုပ်ရန် သင့်အေးဂျင့်သို့ ပြန်သွားပါ။",
+    "denied": "တောင်းဆိုမှုကို ငြင်းပယ်လိုက်သည်။ ဘာမျှ မမျှဝေခဲ့ပါ။",
+    "expired": "ဤတောင်းဆိုမှုသည် သက်တမ်းကုန်သွားပြီ သို့မဟုတ် အသုံးပြုပြီးဖြစ်သည်။ သင့်အေးဂျင့်ကို ပြန်ချိတ်ဆက်ခိုင်းပါ။"
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

@@ -4,7 +4,7 @@
     "playground": "Igralište",
     "keys": "Ključevi",
     "analytics": "Analitika",
-    "premium": "Premija",
+    "premium": "Premium",
     "upgrade": "Nadogradnja",
     "settings": "Postavke",
     "signOut": "Odjavite se",
@@ -104,7 +104,8 @@
     "failures": "Neuspjesi",
     "dismiss": "Raspustiti",
     "undo": "Undo",
-    "status": "Status"
+    "status": "Status",
+    "add": "Dodaj"
   },
   "settings": {
     "title": "Postavke",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Aplikacije koje učitavaju popis modela, poput Open WebUI-ja, vide samo modele koji upravo sada mogu primiti zahtjev. Model se ponovno prikazuje čim to bude moguće. Aplikacija i dalje može zatražiti cijeli popis.",
     "keepPartialAnswers": "Zadrži djelomične odgovore",
     "keepPartialAnswersHelp": "Ako pružatelj zakaže tijekom streamanog odgovora u chatu, odgovor završava dosadašnjim tekstom umjesto pogreškom. Samo za /v1/chat/completions.",
-    "updateNowSlow": "Traje dulje nego inače. Stranica se ponovno učitava kad završi."
+    "updateNowSlow": "Traje dulje nego inače. Stranica se ponovno učitava kad završi.",
+    "providerModels": "Prikaži modele svakog pružatelja zasebno",
+    "providerModelsHelp": "Aplikacije koje učitavaju popis modela, poput Open WebUI, vide i nazive kao što je groq:llama-3.3-70b. Odaberite takav naziv da biste koristili samo tog pružatelja. Uobičajeni nazivi ostaju na popisu."
   },
   "models": {
     "title": "Modeli",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Najviše istodobnih zahtjeva po ključu",
+    "maxConcurrencyPerKeyHint": "Koliko zahtjeva jedan ključ može obrađivati istodobno. Ako je ključ zauzet, odgovara drugi slobodan model. Ako nijedan nije slobodan, zahtjev čeka do 30 sekundi.",
+    "maxConcurrencyPerKeyDefault": "Zadano",
+    "maxConcurrencyPerKeyUnlimited": "Neograničeno",
+    "maxConcurrencyPerKeyAdd": "Ograniči jednog pružatelja"
   },
   "penaltyInspector": {
     "title": "Tlak glodalice",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Poništi sve",
     "proxyInherited": "U upotrebi iz {source}. Ostavite polje prazno da ga zadržite.",
     "proxyFromEnvLocked": "{source} je postavljen na poslužitelju i ima prednost pred ovim poljem.",
+    "anthropicRefuse": "Odbij Claude nazive bez modela",
+    "anthropicRefuseHint": "Kada je obitelj iznad postavljena na Auto, vraća pogrešku umjesto odgovora drugog modela.",
+    "allowedWebsitesTitle": "Dopuštene web-stranice",
+    "allowedWebsitesDesc": "Ove web-stranice mogu pozivati ovaj poslužitelj iz preglednika. I dalje trebaju vaš API ključ.",
+    "requestLimitTitle": "Ograničenje zahtjeva",
+    "requestLimitDesc": "Broj zahtjeva u minuti s jedne IP adrese. 0 znači bez ograničenja.",
+    "dailyRequestCapLabel": "Dnevno ograničenje zahtjeva",
+    "dailyTokenCapLabel": "Dnevno ograničenje tokena",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1160,7 +1176,7 @@
     "removeMember": "Ukloni"
   },
   "premium": {
-    "title": "Premija",
+    "title": "Premium",
     "description": "Katalog živih modela, na svakom uređaju.",
     "loading": "Učitavanje...",
     "checkForUpdates": "Provjerite ima li novosti",
@@ -1173,8 +1189,8 @@
     "snapshotDescription": "Free tier: katalog se osvježava iz mjesečnog snimka, koji se automatski provjerava dva puta dnevno. Premium to prebacuje na live feed, koji se ažurira svaka 2-3 dana.",
     "lastSyncProblem": "Problem s posljednjom sinkronizacijom: {error}",
     "license": "Licenca",
-    "planAnnual": "Godišnja premija",
-    "planLifetime": "Premium životni vijek",
+    "planAnnual": "Premium, godišnje",
+    "planLifetime": "Premium, doživotno",
     "expired": "Istekao",
     "inactive": "Neaktivan",
     "lifetimeNote": "Doživotna licenca: nikad ne istječe.",
@@ -1191,11 +1207,13 @@
     "activating": "Aktiviram...",
     "keyHint": "Vaš ključ nalazi se u e-mailu za kupnju i na stranici nakon plaćanja. Izgubio kontrolu?",
     "recoverKey": "Pronađite ga na web stranici",
-    "upsellTitle": "Idite uživo za 19 dolara godišnje",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ godišnje",
     "upsellDescription": "Novi besplatni modeli čim se pojave, umjesto 30 dana kasnije. Jedan ključ, svaki uređaj. Otkažite u bilo koje vrijeme; Ruter ostaje slobodan zauvijek.",
     "goPremium": "Go Premium",
     "bundled": "Bundled",
-    "planGeneric": "Premija"
+    "planGeneric": "Premium",
+    "aheadLabel": "Novi modeli u feedu uživo koji još nisu u besplatnom katalogu",
+    "ownKeys": "Zahtjevi i dalje koriste vaše vlastite ključeve pružatelja i njihova besplatna ograničenja."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Nešto je pošlo po zlu",
@@ -1334,7 +1353,9 @@
       "intro": "Povežite alate za kodiranje s jednim gatewayem besplatnih modela uz generiranu konfiguraciju sigurnu za backup.",
       "all": "Agenti",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "Aplikacija ChatGPT za računalo koristi iste postavke pa i ona prelazi na FreeLLMAPI. To ovdje možete poništiti u bilo kojem trenutku.",
+      "undone": "Vaše prijašnje postavke su vraćene. Ponovno pokrenite {name} i aplikaciju ChatGPT za računalo ako su otvoreni."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Ispravni ključevi: {healthy}/{total}"
   },
   "decision": {
     "tab": "Odluka",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Pauzirano do {time}",
     "keyPaused": "Pauzirano zbog ograničenja",
     "groupPaused": "{count} pauzirano"
+  },
+  "agentLink": {
+    "title": "Povežite agenta",
+    "body": "{client} na ovom računalu želi koristiti vaš usmjerivač FreeLLMAPI.",
+    "code": "Provjerite prikazuje li vaš agent isti kod:",
+    "access": "Odobrenjem dobiva vaš jedinstveni API ključ i uključuje se MCP poslužitelj. Ne može vidjeti vaše ključeve pružatelja.",
+    "approve": "Odobri",
+    "deny": "Odbij",
+    "approved": "Povezano. Vratite se svom agentu za nastavak.",
+    "denied": "Zahtjev je odbijen. Ništa nije podijeljeno.",
+    "expired": "Ovaj je zahtjev istekao ili je već iskorišten. Zamolite agenta da se ponovno poveže."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

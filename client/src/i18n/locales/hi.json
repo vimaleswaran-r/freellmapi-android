@@ -104,7 +104,8 @@
     "failures": "असफलताएँ",
     "dismiss": "ख़ारिज करें",
     "undo": "पूर्ववत करें",
-    "status": "स्थिति"
+    "status": "स्थिति",
+    "add": "जोड़ें"
   },
   "settings": {
     "title": "सेटिंग्स",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "मॉडल सूची लोड करने वाले ऐप, जैसे Open WebUI, सिर्फ़ वे मॉडल देखेंगे जो इस समय अनुरोध ले सकते हैं। कोई मॉडल तैयार होते ही फिर से दिखेगा। ऐप अब भी पूरी सूची माँग सकता है।",
     "keepPartialAnswers": "अधूरे जवाब रखें",
     "keepPartialAnswersHelp": "अगर कोई प्रदाता स्ट्रीम हो रहे चैट जवाब के बीच विफल हो जाए, तो जवाब त्रुटि के बजाय अब तक के टेक्स्ट पर खत्म होता है। केवल /v1/chat/completions के लिए।",
-    "updateNowSlow": "सामान्य से अधिक समय लग रहा है। पूरा होने पर पेज फिर से लोड होगा।"
+    "updateNowSlow": "सामान्य से अधिक समय लग रहा है। पूरा होने पर पेज फिर से लोड होगा।",
+    "providerModels": "हर प्रदाता के मॉडल अलग-अलग दिखाएँ",
+    "providerModelsHelp": "मॉडल सूची लोड करने वाले ऐप, जैसे Open WebUI, groq:llama-3.3-70b जैसे नाम भी देखते हैं। केवल उसी प्रदाता का उपयोग करने के लिए ऐसा नाम चुनें। सामान्य नाम सूची में बने रहते हैं।"
   },
   "models": {
     "title": "मॉडल",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "प्रति कुंजी अधिकतम इन-फ़्लाइट अनुरोध",
+    "maxConcurrencyPerKeyHint": "एक कुंजी एक साथ कितने अनुरोध चला सकती है। कुंजी व्यस्त होने पर कोई दूसरा खाली मॉडल उत्तर देता है। कोई खाली न हो तो अनुरोध 30 सेकंड तक प्रतीक्षा करता है।",
+    "maxConcurrencyPerKeyDefault": "डिफ़ॉल्ट",
+    "maxConcurrencyPerKeyUnlimited": "असीमित",
+    "maxConcurrencyPerKeyAdd": "एक प्रदाता की सीमा तय करें"
   },
   "penaltyInspector": {
     "title": "राउटर का दबाव",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "सभी रीसेट करें",
     "proxyInherited": "{source} से उपयोग में है। इसे रखने के लिए फ़ील्ड खाली छोड़ें।",
     "proxyFromEnvLocked": "{source} सर्वर पर सेट है और इस फ़ील्ड से ऊपर है।",
+    "anthropicRefuse": "बिना मॉडल वाले Claude नाम अस्वीकार करें",
+    "anthropicRefuseHint": "जब ऊपर कोई परिवार ऑटो पर हो, तो किसी दूसरे मॉडल के जवाब की जगह त्रुटि लौटाएँ।",
+    "allowedWebsitesTitle": "अनुमत वेबसाइटें",
+    "allowedWebsitesDesc": "ये वेबसाइटें ब्राउज़र से इस सर्वर को कॉल कर सकती हैं। उन्हें फिर भी आपकी API कुंजी चाहिए।",
+    "requestLimitTitle": "अनुरोध सीमा",
+    "requestLimitDesc": "एक IP पते से प्रति मिनट अनुरोध। 0 का मतलब कोई सीमा नहीं।",
+    "dailyRequestCapLabel": "दैनिक अनुरोध सीमा",
+    "dailyTokenCapLabel": "दैनिक टोकन सीमा",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "सक्रिय किया जा रहा है...",
     "keyHint": "आपकी कुंजी आपके खरीदारी ईमेल और पोस्ट-चेकआउट पृष्ठ पर है। इसे खो दिया?",
     "recoverKey": "इसे वेबसाइट पर पुनर्प्राप्त करें",
-    "upsellTitle": "$19 प्रति वर्ष पर जियो",
+    "upsellTitle": "FreeLLMAPI Premium: $19 प्रति वर्ष",
     "upsellDescription": "नए मुफ़्त मॉडल 30 दिन बाद के बजाय उसी क्षण उपलब्ध होंगे। एक कुंजी, हर उपकरण। किसी भी समय रद्द करें; राउटर हमेशा के लिए फ्री रहता है।",
     "goPremium": "प्रीमियम जाओ",
     "bundled": "बंडल",
-    "planGeneric": "प्रीमियम"
+    "planGeneric": "प्रीमियम",
+    "aheadLabel": "लाइव फ़ीड में नए मॉडल जो अभी मुफ़्त कैटलॉग में नहीं हैं",
+    "ownKeys": "अनुरोध अब भी आपकी अपनी प्रोवाइडर कुंजियों और प्रोवाइडर की मुफ़्त सीमाओं का उपयोग करते हैं।"
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "कुछ ग़लत हो गया",
@@ -1334,7 +1353,9 @@
       "intro": "कोडिंग टूल को एक फ्री-मॉडल गेटवे से जोड़ें, जनरेट की गई और बैकअप-सुरक्षित कॉन्फ़िगरेशन के साथ।",
       "all": "एजेंट",
       "find": "Search",
-      "cursor": "AI-पहले वाला एडिटर; Cursor के क्लाउड से होकर जाता है, इसलिए सार्वजनिक URL चाहिए।"
+      "cursor": "AI-पहले वाला एडिटर; Cursor के क्लाउड से होकर जाता है, इसलिए सार्वजनिक URL चाहिए।",
+      "shared": "ChatGPT डेस्कटॉप ऐप भी यही सेटिंग्स इस्तेमाल करता है, इसलिए वह भी FreeLLMAPI पर चला जाएगा। आप इसे यहाँ कभी भी पूर्ववत कर सकते हैं।",
+      "undone": "आपकी पिछली सेटिंग्स वापस आ गई हैं। अगर {name} और ChatGPT डेस्कटॉप ऐप खुले हैं, तो उन्हें फिर से शुरू करें।"
     },
     "descriptions": {
       "claude": "Anthropic का टर्मिनल एजेंट: आपके रिपॉज़िटरी में योजना बनाता है, फ़ाइलें बदलता है और कमांड चलाता है।",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "ठीक कुंजियाँ: {healthy}/{total}"
   },
   "decision": {
     "tab": "निर्णय",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "{time} तक रुका हुआ",
     "keyPaused": "मुफ्त सीमा के कारण रुका",
     "groupPaused": "{count} रुकी हुई"
+  },
+  "agentLink": {
+    "title": "एजेंट कनेक्ट करें",
+    "body": "इस कंप्यूटर पर {client} आपके FreeLLMAPI राउटर का इस्तेमाल करना चाहता है।",
+    "code": "जाँचें कि आपका एजेंट यही कोड दिखा रहा है:",
+    "access": "मंज़ूरी देने पर इसे आपकी एकीकृत API कुंजी मिलती है और MCP सर्वर चालू हो जाता है। यह आपकी प्रदाता कुंजियाँ नहीं देख सकता।",
+    "approve": "मंज़ूर करें",
+    "deny": "अस्वीकार करें",
+    "approved": "कनेक्ट हो गया। जारी रखने के लिए अपने एजेंट पर वापस जाएँ।",
+    "denied": "अनुरोध अस्वीकार किया गया। कुछ भी साझा नहीं हुआ।",
+    "expired": "यह अनुरोध समाप्त हो चुका है या पहले ही इस्तेमाल हो चुका है। अपने एजेंट से दोबारा कनेक्ट करने को कहें।"
+  },
+  "tiers": {
+    "title": "प्राथमिकता स्तर",
+    "description": "इस चेन में मॉडल समूहों के लिए वैकल्पिक सख्त क्रम। स्तरों के बिना रूटिंग पहले जैसी रहती है।",
+    "count": "{count} स्तर",
+    "add": "स्तर जोड़ें",
+    "defaultName": "स्तर {n}",
+    "namePlaceholder": "स्तर का नाम",
+    "nameRequired": "हर स्तर का नाम होना चाहिए।",
+    "untieredHint": "स्तरों के बाद: {count} अन्य मॉडल, रूटिंग रणनीति के क्रम में।",
+    "delete": "स्तर हटाएँ",
+    "saveFailed": "स्तर सहेजे नहीं जा सके।",
+    "loadFailed": "स्तर लोड नहीं हो सके।"
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

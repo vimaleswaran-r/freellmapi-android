@@ -104,7 +104,8 @@
     "failures": "ವೈಫಲ್ಯಗಳು",
     "dismiss": "ವಜಾಗೊಳಿಸಿ",
     "undo": "Undo",
-    "status": "ಸ್ಥಿತಿ"
+    "status": "ಸ್ಥಿತಿ",
+    "add": "ಸೇರಿಸಿ"
   },
   "settings": {
     "title": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "ಮಾದರಿ ಪಟ್ಟಿಯನ್ನು ಲೋಡ್ ಮಾಡುವ ಆ್ಯಪ್‌ಗಳು, ಉದಾಹರಣೆಗೆ Open WebUI, ಈಗ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಬಲ್ಲ ಮಾದರಿಗಳನ್ನು ಮಾತ್ರ ನೋಡುತ್ತವೆ. ಮಾದರಿ ಸಿದ್ಧವಾದ ತಕ್ಷಣ ಮತ್ತೆ ಕಾಣಿಸುತ್ತದೆ. ಆ್ಯಪ್ ಈಗಲೂ ಪೂರ್ಣ ಪಟ್ಟಿಯನ್ನು ಕೇಳಬಹುದು.",
     "keepPartialAnswers": "ಭಾಗಶಃ ಉತ್ತರಗಳನ್ನು ಇರಿಸಿ",
     "keepPartialAnswersHelp": "ಸ್ಟ್ರೀಮ್ ಆಗುತ್ತಿರುವ ಚಾಟ್ ಉತ್ತರದ ಮಧ್ಯೆ ಪೂರೈಕೆದಾರ ವಿಫಲವಾದರೆ, ಉತ್ತರ ದೋಷದ ಬದಲು ಇಲ್ಲಿಯವರೆಗಿನ ಪಠ್ಯದೊಂದಿಗೆ ಮುಗಿಯುತ್ತದೆ. /v1/chat/completions ಗೆ ಮಾತ್ರ.",
-    "updateNowSlow": "ಸಾಮಾನ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದೆ. ಮುಗಿದಾಗ ಪುಟ ಮರುಲೋಡ್ ಆಗುತ್ತದೆ."
+    "updateNowSlow": "ಸಾಮಾನ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದೆ. ಮುಗಿದಾಗ ಪುಟ ಮರುಲೋಡ್ ಆಗುತ್ತದೆ.",
+    "providerModels": "ಪ್ರತಿ ಪೂರೈಕೆದಾರರ ಮಾದರಿಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ತೋರಿಸಿ",
+    "providerModelsHelp": "Open WebUI ನಂತಹ ಮಾದರಿ ಪಟ್ಟಿಯನ್ನು ಲೋಡ್ ಮಾಡುವ ಆ್ಯಪ್‌ಗಳು groq:llama-3.3-70b ನಂತಹ ಹೆಸರುಗಳನ್ನೂ ನೋಡುತ್ತವೆ. ಆ ಪೂರೈಕೆದಾರರನ್ನು ಮಾತ್ರ ಬಳಸಲು ಅಂತಹ ಹೆಸರನ್ನು ಆರಿಸಿ. ಸಾಮಾನ್ಯ ಹೆಸರುಗಳು ಪಟ್ಟಿಯಲ್ಲಿ ಉಳಿಯುತ್ತವೆ."
   },
   "models": {
     "title": "ಮಾದರಿಗಳು",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "ಪ್ರತಿ ಕೀಗೆ ಏಕಕಾಲದ ಗರಿಷ್ಠ ವಿನಂತಿಗಳು",
+    "maxConcurrencyPerKeyHint": "ಒಂದು ಕೀ ಏಕಕಾಲದಲ್ಲಿ ಎಷ್ಟು ವಿನಂತಿಗಳನ್ನು ನಡೆಸಬಹುದು. ಕೀ ಕಾರ್ಯನಿರತವಾಗಿದ್ದರೆ ಖಾಲಿ ಇರುವ ಇನ್ನೊಂದು ಮಾದರಿ ಉತ್ತರಿಸುತ್ತದೆ. ಯಾವುದೂ ಖಾಲಿ ಇಲ್ಲದಿದ್ದರೆ ವಿನಂತಿ 30 ಸೆಕೆಂಡುಗಳವರೆಗೆ ಕಾಯುತ್ತದೆ.",
+    "maxConcurrencyPerKeyDefault": "ಡೀಫಾಲ್ಟ್",
+    "maxConcurrencyPerKeyUnlimited": "ಅಪರಿಮಿತ",
+    "maxConcurrencyPerKeyAdd": "ಒಬ್ಬ ಪೂರೈಕೆದಾರರನ್ನು ಮಿತಿಗೊಳಿಸಿ"
   },
   "penaltyInspector": {
     "title": "ರೂಟರ್ ಒತ್ತಡ",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "ಎಲ್ಲವನ್ನೂ ಮರುಹೊಂದಿಸಿ",
     "proxyInherited": "{source} ನಿಂದ ಬಳಕೆಯಲ್ಲಿದೆ. ಅದನ್ನು ಉಳಿಸಲು ಕ್ಷೇತ್ರವನ್ನು ಖಾಲಿ ಬಿಡಿ.",
     "proxyFromEnvLocked": "{source} ಸರ್ವರ್‌ನಲ್ಲಿ ಹೊಂದಿಸಲಾಗಿದೆ ಮತ್ತು ಈ ಕ್ಷೇತ್ರಕ್ಕಿಂತ ಮೇಲುಗೈ ಪಡೆಯುತ್ತದೆ.",
+    "anthropicRefuse": "ಮಾದರಿ ಇಲ್ಲದ Claude ಹೆಸರುಗಳನ್ನು ತಿರಸ್ಕರಿಸಿ",
+    "anthropicRefuseHint": "ಮೇಲಿನ ಕುಟುಂಬ ಸ್ವಯಂನಲ್ಲಿದ್ದಾಗ, ಬೇರೆ ಮಾದರಿಯ ಉತ್ತರದ ಬದಲು ದೋಷವನ್ನು ಹಿಂತಿರುಗಿಸಿ.",
+    "allowedWebsitesTitle": "ಅನುಮತಿಸಿದ ವೆಬ್‌ಸೈಟ್‌ಗಳು",
+    "allowedWebsitesDesc": "ಈ ವೆಬ್‌ಸೈಟ್‌ಗಳು ಬ್ರೌಸರ್‌ನಿಂದ ಈ ಸರ್ವರ್ ಅನ್ನು ಕರೆಯಬಹುದು. ಅವುಗಳಿಗೆ ಆಗಲೂ ನಿಮ್ಮ API ಕೀ ಬೇಕು.",
+    "requestLimitTitle": "ವಿನಂತಿ ಮಿತಿ",
+    "requestLimitDesc": "ಒಂದು IP ವಿಳಾಸದಿಂದ ಪ್ರತಿ ನಿಮಿಷಕ್ಕೆ ವಿನಂತಿಗಳು. 0 ಎಂದರೆ ಮಿತಿ ಇಲ್ಲ.",
+    "dailyRequestCapLabel": "ದೈನಂದಿನ ವಿನಂತಿ ಮಿತಿ",
+    "dailyTokenCapLabel": "ದೈನಂದಿನ ಟೋಕನ್ ಮಿತಿ",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "ಸಕ್ರಿಯಗೊಳಿಸಲಾಗುತ್ತಿದೆ...",
     "keyHint": "ನಿಮ್ಮ ಕೀ ನಿಮ್ಮ ಖರೀದಿ ಇಮೇಲ್‌ನಲ್ಲಿ ಮತ್ತು ನಂತರದ ಚೆಕ್‌ಔಟ್ ಪುಟದಲ್ಲಿದೆ. ಅದನ್ನು ಕಳೆದುಕೊಂಡೆ?",
     "recoverKey": "ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಅದನ್ನು ಮರುಪಡೆಯಿರಿ",
-    "upsellTitle": "ವರ್ಷಕ್ಕೆ $19 ಗೆ ಲೈವ್ ಮಾಡಿ",
+    "upsellTitle": "FreeLLMAPI Premium: ವರ್ಷಕ್ಕೆ $19",
     "upsellDescription": "30 ದಿನಗಳ ನಂತರದ ಬದಲಿಗೆ ಹೊಸ ಉಚಿತ ಮಾದರಿಗಳು ಅಸ್ತಿತ್ವದಲ್ಲಿವೆ. ಒಂದು ಕೀ, ಪ್ರತಿ ಸಾಧನ. ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಮಾಡಿ; ರೂಟರ್ ಶಾಶ್ವತವಾಗಿ ಉಚಿತವಾಗಿರುತ್ತದೆ.",
     "goPremium": "ಪ್ರೀಮಿಯಂಗೆ ಹೋಗಿ",
     "bundled": "ಕಟ್ಟುಗಳ",
-    "planGeneric": "ಪ್ರೀಮಿಯಂ"
+    "planGeneric": "ಪ್ರೀಮಿಯಂ",
+    "aheadLabel": "ಲೈವ್ ಫೀಡ್‌ನಲ್ಲಿರುವ, ಉಚಿತ ಕ್ಯಾಟಲಾಗ್‌ನಲ್ಲಿ ಇನ್ನೂ ಇಲ್ಲದ ಹೊಸ ಮಾದರಿಗಳು",
+    "ownKeys": "ವಿನಂತಿಗಳು ಈಗಲೂ ನಿಮ್ಮ ಸ್ವಂತ ಪೂರೈಕೆದಾರ ಕೀಗಳನ್ನು ಮತ್ತು ಪೂರೈಕೆದಾರರ ಉಚಿತ ಮಿತಿಗಳನ್ನು ಬಳಸುತ್ತವೆ."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "ಏನೋ ತಪ್ಪಾಗಿದೆ",
@@ -1334,7 +1353,9 @@
       "intro": "ರಚಿಸಲಾದ, ಬ್ಯಾಕಪ್-ಸುರಕ್ಷಿತ ಕಾನ್ಫಿಗರೇಶನ್‌ನೊಂದಿಗೆ ಕೋಡಿಂಗ್ ಉಪಕರಣಗಳನ್ನು ಒಂದು ಉಚಿತ-ಮಾದರಿ ಗೇಟ್‌ವೇಗೆ ಸಂಪರ್ಕಿಸಿ.",
       "all": "ಏಜೆಂಟ್‌ಗಳು",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT ಡೆಸ್ಕ್‌ಟಾಪ್ ಆ್ಯಪ್ ಕೂಡ ಇದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬಳಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದೂ FreeLLMAPIಗೆ ಬದಲಾಗುತ್ತದೆ. ನೀವು ಇದನ್ನು ಇಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಗೊಳಿಸಬಹುದು.",
+      "undone": "ನಿಮ್ಮ ಹಿಂದಿನ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮರಳಿವೆ. {name} ಮತ್ತು ChatGPT ಡೆಸ್ಕ್‌ಟಾಪ್ ಆ್ಯಪ್ ತೆರೆದಿದ್ದರೆ ಮರುಪ್ರಾರಂಭಿಸಿ."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "ಕಾರ್ಯನಿರತ ಕೀಗಳು: {healthy}/{total}"
   },
   "decision": {
     "tab": "ನಿರ್ಧಾರ",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "{time} ರವರೆಗೆ ವಿರಾಮ",
     "keyPaused": "ಉಚಿತ ಮಿತಿಯಿಂದ ವಿರಾಮ",
     "groupPaused": "{count} ವಿರಾಮದಲ್ಲಿ"
+  },
+  "agentLink": {
+    "title": "ಏಜೆಂಟ್ ಸಂಪರ್ಕಿಸಿ",
+    "body": "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ {client} ನಿಮ್ಮ FreeLLMAPI ರೂಟರ್ ಬಳಸಲು ಬಯಸುತ್ತದೆ.",
+    "code": "ನಿಮ್ಮ ಏಜೆಂಟ್ ಅದೇ ಕೋಡ್ ತೋರಿಸುತ್ತಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ:",
+    "access": "ಅನುಮೋದಿಸಿದರೆ ಅದಕ್ಕೆ ನಿಮ್ಮ ಏಕೀಕೃತ API ಕೀ ಸಿಗುತ್ತದೆ ಮತ್ತು MCP ಸರ್ವರ್ ಆನ್ ಆಗುತ್ತದೆ. ಅದು ನಿಮ್ಮ ಪೂರೈಕೆದಾರರ ಕೀಗಳನ್ನು ನೋಡಲಾರದು.",
+    "approve": "ಅನುಮೋದಿಸಿ",
+    "deny": "ನಿರಾಕರಿಸಿ",
+    "approved": "ಸಂಪರ್ಕಗೊಂಡಿದೆ. ಮುಂದುವರಿಸಲು ನಿಮ್ಮ ಏಜೆಂಟ್‌ಗೆ ಹಿಂತಿರುಗಿ.",
+    "denied": "ವಿನಂತಿಯನ್ನು ನಿರಾಕರಿಸಲಾಗಿದೆ. ಏನನ್ನೂ ಹಂಚಿಕೊಂಡಿಲ್ಲ.",
+    "expired": "ಈ ವಿನಂತಿಯ ಅವಧಿ ಮುಗಿದಿದೆ ಅಥವಾ ಈಗಾಗಲೇ ಬಳಸಲಾಗಿದೆ. ಮತ್ತೆ ಸಂಪರ್ಕಿಸಲು ನಿಮ್ಮ ಏಜೆಂಟ್‌ಗೆ ಹೇಳಿ."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

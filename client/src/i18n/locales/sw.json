@@ -104,7 +104,8 @@
     "failures": "Kushindwa",
     "dismiss": "Ondoa",
     "undo": "Undo",
-    "status": "Hali"
+    "status": "Hali",
+    "add": "Ongeza"
   },
   "settings": {
     "title": "Mipangilio",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Programu zinazopakia orodha ya miundo, kama Open WebUI, zitaona tu miundo inayoweza kupokea ombi sasa hivi. Muundo utaonekana tena mara tu utakapoweza. Programu bado inaweza kuomba orodha kamili.",
     "keepPartialAnswers": "Hifadhi majibu nusu",
     "keepPartialAnswersHelp": "Mtoa huduma akishindwa wakati jibu la gumzo linatiririshwa, jibu linaishia kwa maandishi yaliyofika badala ya hitilafu. Kwa /v1/chat/completions pekee.",
-    "updateNowSlow": "Inachukua muda zaidi kuliko kawaida. Ukurasa utapakia upya ikikamilika."
+    "updateNowSlow": "Inachukua muda zaidi kuliko kawaida. Ukurasa utapakia upya ikikamilika.",
+    "providerModels": "Orodhesha modeli za kila mtoa huduma kivyake",
+    "providerModelsHelp": "Programu zinazopakia orodha ya modeli, kama Open WebUI, pia huona majina kama groq:llama-3.3-70b. Chagua moja ili kutumia mtoa huduma huyo pekee. Majina ya kawaida hubaki kwenye orodha."
   },
   "models": {
     "title": "Mifano",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Maombi ya juu kwa wakati mmoja kwa kila ufunguo",
+    "maxConcurrencyPerKeyHint": "Idadi ya maombi ambayo ufunguo mmoja unaweza kuendesha kwa wakati mmoja. Ufunguo ukiwa na shughuli, modeli nyingine iliyo huru hujibu. Ikiwa hakuna iliyo huru, ombi husubiri hadi sekunde 30.",
+    "maxConcurrencyPerKeyDefault": "Chaguo-msingi",
+    "maxConcurrencyPerKeyUnlimited": "Bila kikomo",
+    "maxConcurrencyPerKeyAdd": "Wekea mtoa huduma mmoja kikomo"
   },
   "penaltyInspector": {
     "title": "Shinikizo la router",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Weka upya zote",
     "proxyInherited": "Inatumika kutoka {source}. Acha sehemu tupu ili kuiweka.",
     "proxyFromEnvLocked": "{source} imewekwa kwenye seva na inashinda sehemu hii.",
+    "anthropicRefuse": "Kataa majina ya Claude yasiyo na modeli",
+    "anthropicRefuseHint": "Familia iliyo hapo juu ikiwa kwenye Otomatiki, rudisha hitilafu badala ya jibu la modeli nyingine.",
+    "allowedWebsitesTitle": "Tovuti zinazoruhusiwa",
+    "allowedWebsitesDesc": "Tovuti hizi zinaweza kuita seva hii kutoka kwenye kivinjari. Bado zinahitaji ufunguo wako wa API.",
+    "requestLimitTitle": "Kikomo cha maombi",
+    "requestLimitDesc": "Maombi kwa dakika kutoka anwani moja ya IP. 0 inamaanisha hakuna kikomo.",
+    "dailyRequestCapLabel": "Kikomo cha kila siku cha maombi",
+    "dailyTokenCapLabel": "Kikomo cha kila siku cha tokeni",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Inawasha...",
     "keyHint": "Ufunguo wako upo kwenye barua pepe yako ya ununuzi na kwenye ukurasa wa baada ya kulipa. Umeipoteza?",
     "recoverKey": "Rejesha kwenye tovuti",
-    "upsellTitle": "Nenda moja kwa moja kwa $19 kwa mwaka",
+    "upsellTitle": "FreeLLMAPI Premium: $19 kwa mwaka",
     "upsellDescription": "Aina mpya zisizolipishwa zinapokuwepo, badala ya siku 30 baadaye. Kitufe kimoja, kila kifaa. Ghairi wakati wowote; router inakaa bure milele.",
     "goPremium": "Nenda kwenye Premium",
     "bundled": "vifurushi",
-    "planGeneric": "Premium"
+    "planGeneric": "Premium",
+    "aheadLabel": "Modeli mpya kwenye mlisho wa moja kwa moja ambazo bado hazipo kwenye katalogi ya bure",
+    "ownKeys": "Maombi bado yanatumia funguo zako mwenyewe za watoa huduma na vikomo vyao vya bure."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Hitilafu fulani imetokea",
@@ -1334,7 +1353,9 @@
       "intro": "Unganisha zana za usimbaji na lango moja la miundo ya bure kwa usanidi ulioundwa na ulio salama kwa hifadhi rudufu.",
       "all": "Mawakala",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "Programu ya ChatGPT ya kompyuta hutumia mipangilio hii hii, kwa hiyo nayo itahamia FreeLLMAPI. Unaweza kutendua hapa wakati wowote.",
+      "undone": "Mipangilio yako ya awali imerudi. Washa upya {name} na programu ya ChatGPT ya kompyuta kama zimefunguliwa."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Funguo nzima: {healthy}/{total}"
   },
   "decision": {
     "tab": "Uamuzi",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Imesimama hadi {time}",
     "keyPaused": "Imesimama kwa kikomo cha bure",
     "groupPaused": "{count} zimesimama"
+  },
+  "agentLink": {
+    "title": "Unganisha wakala",
+    "body": "{client} kwenye kompyuta hii inataka kutumia ruta yako ya FreeLLMAPI.",
+    "code": "Hakikisha wakala wako anaonyesha msimbo uleule:",
+    "access": "Ukiidhinisha, itapata ufunguo wako wa API uliounganishwa na seva ya MCP itawashwa. Haiwezi kuona funguo za watoa huduma wako.",
+    "approve": "Idhinisha",
+    "deny": "Kataa",
+    "approved": "Imeunganishwa. Rudi kwa wakala wako ili kuendelea.",
+    "denied": "Ombi limekataliwa. Hakuna kilichoshirikiwa.",
+    "expired": "Ombi hili limeisha muda au tayari limetumika. Mwambie wakala wako aunganishe tena."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

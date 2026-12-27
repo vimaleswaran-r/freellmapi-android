@@ -104,7 +104,8 @@
     "failures": "Misserfolge",
     "dismiss": "Entlassen",
     "undo": "Rückgängig",
-    "status": "Status"
+    "status": "Status",
+    "add": "Hinzufügen"
   },
   "settings": {
     "title": "Einstellungen",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Apps, die die Modellliste laden, etwa Open WebUI, sehen nur Modelle, die gerade eine Anfrage annehmen können. Ein Modell erscheint wieder, sobald es möglich ist. Eine App kann weiterhin die vollständige Liste anfordern.",
     "keepPartialAnswers": "Teilantworten behalten",
     "keepPartialAnswersHelp": "Fällt ein Anbieter während einer gestreamten Chat-Antwort aus, endet sie mit dem bisherigen Text statt mit einem Fehler. Nur für /v1/chat/completions.",
-    "updateNowSlow": "Dauert länger als üblich. Die Seite lädt neu, sobald es fertig ist."
+    "updateNowSlow": "Dauert länger als üblich. Die Seite lädt neu, sobald es fertig ist.",
+    "providerModels": "Modelle jedes Anbieters einzeln auflisten",
+    "providerModelsHelp": "Apps, die die Modellliste laden, etwa Open WebUI, sehen auch Namen wie groq:llama-3.3-70b. Wähle einen davon, um nur diesen Anbieter zu nutzen. Die normalen Namen bleiben in der Liste."
   },
   "models": {
     "title": "Modelle",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Max. gleichzeitige Anfragen pro Schlüssel",
+    "maxConcurrencyPerKeyHint": "Wie viele Anfragen ein Schlüssel gleichzeitig ausführen darf. Ist der Schlüssel belegt, antwortet ein anderes freies Modell. Ist keines frei, wartet die Anfrage bis zu 30 Sekunden.",
+    "maxConcurrencyPerKeyDefault": "Standard",
+    "maxConcurrencyPerKeyUnlimited": "Unbegrenzt",
+    "maxConcurrencyPerKeyAdd": "Einen Anbieter begrenzen"
   },
   "penaltyInspector": {
     "title": "Router-Druck",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Alle zurücksetzen",
     "proxyInherited": "Aktiv über {source}. Lassen Sie das Feld leer, um es zu behalten.",
     "proxyFromEnvLocked": "{source} ist auf dem Server gesetzt und hat Vorrang vor diesem Feld.",
+    "anthropicRefuse": "Claude-Namen ohne Modell ablehnen",
+    "anthropicRefuseHint": "Steht eine Familie oben auf Auto, wird ein Fehler statt der Antwort eines anderen Modells zurückgegeben.",
+    "allowedWebsitesTitle": "Erlaubte Websites",
+    "allowedWebsitesDesc": "Diese Websites können diesen Server aus einem Browser aufrufen. Sie brauchen trotzdem deinen API-Schlüssel.",
+    "requestLimitTitle": "Anfragelimit",
+    "requestLimitDesc": "Anfragen pro Minute von einer IP-Adresse. 0 bedeutet kein Limit.",
+    "dailyRequestCapLabel": "Tägliches Anfrage-Limit",
+    "dailyTokenCapLabel": "Tägliches Token-Limit",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Aktivieren…",
     "keyHint": "Ihr Schlüssel befindet sich in Ihrer Kauf-E-Mail und auf der Post-Checkout-Seite. Verloren?",
     "recoverKey": "Stellen Sie es auf der Website wieder her",
-    "upsellTitle": "Gehen Sie für 19 $ pro Jahr live",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ pro Jahr",
     "upsellDescription": "Neue kostenlose Modelle, sobald sie verfügbar sind, statt 30 Tage später. Ein Schlüssel, jedes Gerät. Jederzeit kündbar; Der Router bleibt für immer frei.",
     "goPremium": "Gehen Sie Premium",
     "bundled": "gebündelt",
-    "planGeneric": "Premium"
+    "planGeneric": "Premium",
+    "aheadLabel": "Neue Modelle im Live-Feed, die noch nicht im kostenlosen Katalog sind",
+    "ownKeys": "Anfragen nutzen weiterhin deine eigenen Anbieterschlüssel und die kostenlosen Limits der Anbieter."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Etwas ist schief gelaufen",
@@ -1334,7 +1353,9 @@
       "intro": "Verbinden Sie Coding-Tools mit einem einzigen Gateway für kostenlose Modelle – mit generierter, backupsicherer Konfiguration.",
       "all": "Agenten",
       "find": "Search",
-      "cursor": "Der KI-zentrierte Editor; er läuft über Cursors Cloud und braucht daher eine öffentliche URL."
+      "cursor": "Der KI-zentrierte Editor; er läuft über Cursors Cloud und braucht daher eine öffentliche URL.",
+      "shared": "Die ChatGPT-Desktop-App nutzt dieselben Einstellungen und wechselt daher ebenfalls zu FreeLLMAPI. Du kannst das hier jederzeit rückgängig machen.",
+      "undone": "Deine früheren Einstellungen sind wiederhergestellt. Starte {name} und die ChatGPT-Desktop-App neu, falls sie geöffnet sind."
     },
     "descriptions": {
       "claude": "Anthropics Terminal-Agent: plant, bearbeitet Dateien und führt Befehle in deinem Repository aus.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Funktionierende Schlüssel: {healthy}/{total}"
   },
   "decision": {
     "tab": "Entscheidung",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Pausiert bis {time}",
     "keyPaused": "Wegen kostenloser Limits pausiert",
     "groupPaused": "{count} pausiert"
+  },
+  "agentLink": {
+    "title": "Agent verbinden",
+    "body": "{client} auf diesem Computer möchte Ihren FreeLLMAPI-Router verwenden.",
+    "code": "Prüfen Sie, ob Ihr Agent denselben Code anzeigt:",
+    "access": "Mit der Genehmigung erhält er Ihren einheitlichen API-Schlüssel und der MCP-Server wird eingeschaltet. Ihre Anbieterschlüssel kann er nicht sehen.",
+    "approve": "Genehmigen",
+    "deny": "Ablehnen",
+    "approved": "Verbunden. Kehren Sie zu Ihrem Agenten zurück, um fortzufahren.",
+    "denied": "Anfrage abgelehnt. Es wurde nichts geteilt.",
+    "expired": "Diese Anfrage ist abgelaufen oder wurde bereits verwendet. Bitten Sie Ihren Agenten, sich erneut zu verbinden."
+  },
+  "tiers": {
+    "title": "Prioritätsstufen",
+    "description": "Optionale feste Reihenfolge für Modellgruppen in dieser Kette. Ohne Stufen verhält sich das Routing wie bisher.",
+    "count": "{count} Stufen",
+    "add": "Stufe hinzufügen",
+    "defaultName": "Stufe {n}",
+    "namePlaceholder": "Stufenname",
+    "nameRequired": "Jede Stufe braucht einen Namen.",
+    "untieredHint": "Nach den Stufen: {count} weitere Modelle, sortiert nach der Routing-Strategie.",
+    "delete": "Stufe löschen",
+    "saveFailed": "Die Stufen konnten nicht gespeichert werden.",
+    "loadFailed": "Die Stufen konnten nicht geladen werden."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

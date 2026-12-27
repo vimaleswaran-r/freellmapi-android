@@ -104,7 +104,8 @@
     "failures": "Неуспеси",
     "dismiss": "Одбаци",
     "undo": "Undo",
-    "status": "Статус"
+    "status": "Статус",
+    "add": "Додај"
   },
   "settings": {
     "title": "Подешавања",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "Aplikacije koje učitavaju listu modela, poput Open WebUI-ja, vide samo modele koji upravo sada mogu da prime zahtev. Model se ponovo prikazuje čim bude mogao. Aplikacija i dalje može da zatraži celu listu.",
     "keepPartialAnswers": "Задржи делимичне одговоре",
     "keepPartialAnswersHelp": "Ако провајдер откаже током стримованог одговора у чету, одговор се завршава досадашњим текстом уместо грешком. Само за /v1/chat/completions.",
-    "updateNowSlow": "Траје дуже него обично. Страница се поново учитава када се заврши."
+    "updateNowSlow": "Траје дуже него обично. Страница се поново учитава када се заврши.",
+    "providerModels": "Прикажи моделе сваког провајдера засебно",
+    "providerModelsHelp": "Апликације које учитавају листу модела, на пример Open WebUI, виде и називе као што је groq:llama-3.3-70b. Изаберите такав назив да бисте користили само тог провајдера. Уобичајени називи остају на листи."
   },
   "models": {
     "title": "Модели",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "Највише истовремених захтева по кључу",
+    "maxConcurrencyPerKeyHint": "Колико захтева један кључ може да обрађује истовремено. Ако је кључ заузет, одговара други слободан модел. Ако ниједан није слободан, захтев чека до 30 секунди.",
+    "maxConcurrencyPerKeyDefault": "Подразумевано",
+    "maxConcurrencyPerKeyUnlimited": "Неограничено",
+    "maxConcurrencyPerKeyAdd": "Ограничи једног провајдера"
   },
   "penaltyInspector": {
     "title": "Притисак рутера",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "Ресетуј све",
     "proxyInherited": "У употреби из {source}. Оставите поље празно да бисте га задржали.",
     "proxyFromEnvLocked": "{source} је постављен на серверу и има предност над овим пољем.",
+    "anthropicRefuse": "Одбиј Claude називе без модела",
+    "anthropicRefuseHint": "Када је породица изнад постављена на Ауто, враћа грешку уместо одговора другог модела.",
+    "allowedWebsitesTitle": "Дозвољени веб-сајтови",
+    "allowedWebsitesDesc": "Ови веб-сајтови могу да позивају овај сервер из прегледача. И даље им треба ваш API кључ.",
+    "requestLimitTitle": "Ограничење захтева",
+    "requestLimitDesc": "Број захтева у минуту са једне IP адресе. 0 значи без ограничења.",
+    "dailyRequestCapLabel": "Дневни лимит захтева",
+    "dailyTokenCapLabel": "Дневни лимит токена",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "Активирање…",
     "keyHint": "Ваш кључ се налази у е-поруци за куповину и на страници за одјаву. Лост ит?",
     "recoverKey": "Опоравите га на веб локацији",
-    "upsellTitle": "Иди уживо за 19 долара годишње",
+    "upsellTitle": "FreeLLMAPI Premium: 19 $ годишње",
     "upsellDescription": "Нови бесплатни модели оног тренутка када постоје, уместо 30 дана касније. Један кључ, сваки уређај. Откажите било када; рутер остаје бесплатан заувек.",
     "goPremium": "Иди Премиум",
     "bundled": "у пакету",
-    "planGeneric": "Премиум"
+    "planGeneric": "Премиум",
+    "aheadLabel": "Нови модели у живом фиду који још нису у бесплатном каталогу",
+    "ownKeys": "Захтеви и даље користе ваше сопствене кључеве провајдера и њихова бесплатна ограничења."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Нешто је пошло по злу",
@@ -1334,7 +1353,9 @@
       "intro": "Повежите алате за кодирање са једним мрежним пролазом бесплатних модела уз генерисану конфигурацију безбедну за резервне копије.",
       "all": "Агенти",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT апликација за рачунар користи иста подешавања, па и она прелази на FreeLLMAPI. Ово можете опозвати овде у било ком тренутку.",
+      "undone": "Ваша ранија подешавања су враћена. Поново покрените {name} и ChatGPT апликацију за рачунар ако су отворени."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "Исправни кључеви: {healthy}/{total}"
   },
   "decision": {
     "tab": "Одлука",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "Паузирано до {time}",
     "keyPaused": "Паузирано због ограничења",
     "groupPaused": "{count} паузирано"
+  },
+  "agentLink": {
+    "title": "Повежите агента",
+    "body": "{client} на овом рачунару жели да користи ваш FreeLLMAPI рутер.",
+    "code": "Проверите да ли ваш агент приказује исти код:",
+    "access": "Одобрењем добија ваш јединствени API кључ и укључује се MCP сервер. Не може да види ваше кључеве провајдера.",
+    "approve": "Одобри",
+    "deny": "Одбиј",
+    "approved": "Повезано. Вратите се свом агенту да наставите.",
+    "denied": "Захтев је одбијен. Ништа није подељено.",
+    "expired": "Овај захтев је истекао или је већ искоришћен. Замолите агента да се поново повеже."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",

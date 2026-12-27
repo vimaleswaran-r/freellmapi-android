@@ -104,7 +104,8 @@
     "failures": "தோல்விகள்",
     "dismiss": "நிராகரி",
     "undo": "Undo",
-    "status": "நிலை"
+    "status": "நிலை",
+    "add": "சேர்"
   },
   "settings": {
     "title": "அமைப்புகள்",
@@ -192,7 +193,9 @@
     "readyOnlyModelsHelp": "மாடல் பட்டியலை ஏற்றும் ஆப்கள், எடுத்துக்காட்டாக Open WebUI, இப்போது கோரிக்கையை ஏற்கக்கூடிய மாடல்களை மட்டுமே பார்க்கும். ஒரு மாடல் தயாரானவுடன் மீண்டும் தோன்றும். ஆப் இன்னும் முழுப் பட்டியலைக் கேட்கலாம்.",
     "keepPartialAnswers": "பகுதி பதில்களை வைத்திரு",
     "keepPartialAnswersHelp": "ஸ்ட்ரீம் ஆகும் அரட்டை பதிலின் நடுவில் வழங்குநர் தோல்வியுற்றால், பதில் பிழைக்குப் பதிலாக இதுவரை வந்த உரையுடன் முடியும். /v1/chat/completions க்கு மட்டும்.",
-    "updateNowSlow": "வழக்கத்தை விட அதிக நேரம் ஆகிறது. முடிந்ததும் பக்கம் மீண்டும் ஏற்றப்படும்."
+    "updateNowSlow": "வழக்கத்தை விட அதிக நேரம் ஆகிறது. முடிந்ததும் பக்கம் மீண்டும் ஏற்றப்படும்.",
+    "providerModels": "ஒவ்வொரு வழங்குநரின் மாடல்களையும் தனியாகக் காட்டு",
+    "providerModelsHelp": "Open WebUI போன்ற மாடல் பட்டியலை ஏற்றும் செயலிகள் groq:llama-3.3-70b போன்ற பெயர்களையும் காணும். அந்த வழங்குநரை மட்டும் பயன்படுத்த அத்தகைய பெயரைத் தேர்ந்தெடுக்கவும். வழக்கமான பெயர்கள் பட்டியலில் இருக்கும்."
   },
   "models": {
     "title": "மாதிரிகள்",
@@ -411,7 +414,12 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "maxConcurrencyPerKey": "ஒரு விசைக்கு ஒரே நேரத்தில் அதிகபட்ச கோரிக்கைகள்",
+    "maxConcurrencyPerKeyHint": "ஒரு விசை ஒரே நேரத்தில் இயக்கக்கூடிய கோரிக்கைகளின் எண்ணிக்கை. விசை பிஸியாக இருந்தால் காலியாக உள்ள மற்றொரு மாடல் பதிலளிக்கும். எதுவும் காலியாக இல்லையெனில் கோரிக்கை 30 வினாடிகள் வரை காத்திருக்கும்.",
+    "maxConcurrencyPerKeyDefault": "இயல்புநிலை",
+    "maxConcurrencyPerKeyUnlimited": "வரம்பற்றது",
+    "maxConcurrencyPerKeyAdd": "ஒரு வழங்குநரை வரம்பிடு"
   },
   "penaltyInspector": {
     "title": "திசைவி அழுத்தம்",
@@ -804,6 +812,14 @@
     "modelRoutesResetAll": "அனைத்தையும் மீட்டமை",
     "proxyInherited": "{source} இலிருந்து பயன்பாட்டில் உள்ளது. அதை வைத்திருக்க புலத்தைக் காலியாக விடவும்.",
     "proxyFromEnvLocked": "{source} சேவையகத்தில் அமைக்கப்பட்டுள்ளது, இந்தப் புலத்தை விட முன்னுரிமை பெறுகிறது.",
+    "anthropicRefuse": "மாடல் இல்லாத Claude பெயர்களை நிராகரி",
+    "anthropicRefuseHint": "மேலுள்ள குடும்பம் தானியங்கியில் இருந்தால், வேறு மாடலின் பதிலுக்குப் பதிலாகப் பிழையைத் திருப்பு.",
+    "allowedWebsitesTitle": "அனுமதிக்கப்பட்ட இணையதளங்கள்",
+    "allowedWebsitesDesc": "இந்த இணையதளங்கள் உலாவியிலிருந்து இந்தச் சேவையகத்தை அழைக்கலாம். அவற்றுக்கு உங்கள் API விசை இன்னும் தேவை.",
+    "requestLimitTitle": "கோரிக்கை வரம்பு",
+    "requestLimitDesc": "ஒரு IP முகவரியிலிருந்து நிமிடத்திற்கு கோரிக்கைகள். 0 என்றால் வரம்பு இல்லை.",
+    "dailyRequestCapLabel": "தினசரி கோரிக்கை வரம்பு",
+    "dailyTokenCapLabel": "தினசரி டோக்கன் வரம்பு",
     "presetImportButton": "Import preset JSON",
     "presetExportButton": "Export preset JSON",
     "presetCopied": "Provider preset JSON copied",
@@ -1191,11 +1207,13 @@
     "activating": "செயல்படுத்துகிறது…",
     "keyHint": "உங்கள் விசை உங்கள் கொள்முதல் மின்னஞ்சலிலும், செக் அவுட்க்குப் பிந்தைய பக்கத்திலும் உள்ளது. இழந்ததா?",
     "recoverKey": "இணையதளத்தில் அதை மீட்டெடுக்கவும்",
-    "upsellTitle": "ஒரு வருடத்திற்கு $19க்கு நேரலைக்குச் செல்லுங்கள்",
+    "upsellTitle": "FreeLLMAPI Premium: ஆண்டுக்கு $19",
     "upsellDescription": "30 நாட்களுக்குப் பிறகு புதிய இலவச மாடல்கள் இருக்கும் தருணத்தில். ஒரு விசை, ஒவ்வொரு சாதனமும். எப்போது வேண்டுமானாலும் ரத்து செய்; திசைவி எப்போதும் இலவசமாக இருக்கும்.",
     "goPremium": "பிரீமியம் செல்லுங்கள்",
     "bundled": "தொகுக்கப்பட்ட",
-    "planGeneric": "பிரீமியம்"
+    "planGeneric": "பிரீமியம்",
+    "aheadLabel": "நேரடி ஊட்டத்தில் உள்ள, இலவசப் பட்டியலில் இன்னும் இல்லாத புதிய மாடல்கள்",
+    "ownKeys": "கோரிக்கைகள் தொடர்ந்து உங்கள் சொந்த வழங்குநர் விசைகளையும் வழங்குநர்களின் இலவச வரம்புகளையும் பயன்படுத்தும்."
   },
   "languages": {
     "en": "English",
@@ -1257,7 +1275,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "ஏதோ தவறாகிவிட்டது",
@@ -1334,7 +1353,9 @@
       "intro": "உருவாக்கப்பட்ட, காப்புப்பிரதி-பாதுகாப்பான உள்ளமைவுடன் கோடிங் கருவிகளை ஒரே இலவச-மாதிரி கேட்வேயுடன் இணைக்கவும்.",
       "all": "முகவர்கள்",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT டெஸ்க்டாப் செயலியும் இதே அமைப்புகளைப் பயன்படுத்துகிறது, எனவே அதுவும் FreeLLMAPI-க்கு மாறும். இதை இங்கே எப்போது வேண்டுமானாலும் செயல்தவிர்க்கலாம்.",
+      "undone": "உங்கள் முந்தைய அமைப்புகள் திரும்பிவிட்டன. {name}, ChatGPT டெஸ்க்டாப் செயலி திறந்திருந்தால் மறுதொடக்கம் செய்யவும்."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1493,7 +1514,8 @@
     "analyticsSearches": "Searches",
     "analyticsToday": "Today",
     "agentsBadgeClaude": "Web search: WebSearch tool served by your search keys",
-    "agentsBadgeCodex": "Web search: web_search tool served by your search keys"
+    "agentsBadgeCodex": "Web search: web_search tool served by your search keys",
+    "healthyKeys": "செயல்படும் விசைகள்: {healthy}/{total}"
   },
   "decision": {
     "tab": "முடிவு",
@@ -1533,6 +1555,30 @@
     "keyPausedUntil": "{time} வரை இடைநிறுத்தம்",
     "keyPaused": "இலவச வரம்பால் இடைநிறுத்தம்",
     "groupPaused": "{count} இடைநிறுத்தம்"
+  },
+  "agentLink": {
+    "title": "முகவரை இணைக்கவும்",
+    "body": "இந்தக் கணினியில் உள்ள {client} உங்கள் FreeLLMAPI ரூட்டரைப் பயன்படுத்த விரும்புகிறது.",
+    "code": "உங்கள் முகவர் இதே குறியீட்டைக் காட்டுகிறதா எனச் சரிபார்க்கவும்:",
+    "access": "ஒப்புதல் அளித்தால் அதற்கு உங்கள் ஒருங்கிணைந்த API விசை கிடைக்கும், MCP சேவையகமும் இயக்கப்படும். உங்கள் வழங்குநர் விசைகளை அது பார்க்க முடியாது.",
+    "approve": "ஒப்புதல் அளி",
+    "deny": "நிராகரி",
+    "approved": "இணைக்கப்பட்டது. தொடர உங்கள் முகவருக்குத் திரும்பவும்.",
+    "denied": "கோரிக்கை நிராகரிக்கப்பட்டது. எதுவும் பகிரப்படவில்லை.",
+    "expired": "இந்தக் கோரிக்கை காலாவதியானது அல்லது ஏற்கனவே பயன்படுத்தப்பட்டது. மீண்டும் இணைக்க உங்கள் முகவரிடம் கூறவும்."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   },
   "android": {
     "tunnelTitle": "Mobile & Public Access",
